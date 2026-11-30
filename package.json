@@ -1,0 +1,9 @@
+{
+  "name": "csv-auto-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site vitrine CSV Auto (Mennecy)",
+  "scripts": {
+    "build": "echo \"Site statique, aucun build nécessaire\""
+  }
+}
