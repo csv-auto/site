@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /merci.html
+Disallow: /signature/
 
 User-agent: GPTBot
 Allow: /

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signatures CSV Group</title>
+<style>
+/*
+VOICE: outil interne, sobre, direct, pour des salariés pressés.
+IDEA: un bon de commande d'atelier : on remplit, on voit le résultat, on copie.
+PICTURE: l'aperçu en direct de la signature, grand, sur fond blanc.
+COLOUR and TYPE: noir #13100D, rouge CSV #BC172D, gris acier #8D9B9E, Montserrat.
+LAYOUT: formulaire à gauche, aperçu + bouton copier à droite, étapes Outlook dessous.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#F2F3F3,#151413);--panel:light-dark(#ffffff,#201E1C);--ink:light-dark(#13100D,#F2F0EE);--mute:light-dark(#5F6B6E,#A9B3B5);--line:light-dark(#D9DDDE,#3A3734);--red:#BC172D}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,Arial,sans-serif;overflow-x:clip}
+header{background:#13100D;color:#fff;padding:22px max(5vw,16px);display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header img{height:38px;background:#fff;padding:6px 10px}
+header h1{font-size:clamp(22px,3vw,32px);line-height:1.1;margin:0;font-weight:800}
+header p{margin:0;color:#C9CFD0;font-size:15px;flex-basis:100%}
+.wrap{max-width:1320px;margin:0 auto;padding:28px max(4vw,16px) 60px;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px}
+@media(max-width:1100px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);padding:22px}
+h2{font-size:18px;margin:0 0 14px;font-weight:700}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+label small{font-weight:500;color:var(--mute)}
+input{width:100%;font:16px Montserrat,Arial,sans-serif;padding:11px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:0;min-height:44px}
+input:focus,button:focus-visible,.seg label:focus-within{outline:2px solid var(--red);outline-offset:1px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--ink)}
+.seg label{margin:0;text-align:center;padding:12px 6px;font-size:14px;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;border-left:1px solid var(--ink)}
+.seg label:first-child{border-left:0}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label.on{background:var(--ink);color:var(--panel)}
+.prev{background:#fff;padding:16px 0;overflow-x:auto}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;align-items:center}
+button{font:700 16px Montserrat,Arial,sans-serif;padding:13px 22px;min-height:48px;border:0;border-radius:0;cursor:pointer}
+.primary{background:var(--red);color:#fff}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+#msg{font-size:15px;font-weight:600}
+ol{margin:0;padding-left:22px}
+ol li{margin:0 0 10px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:8px}
+.steps h3{font-size:16px;margin:0 0 8px}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+kbd{font:600 14px Montserrat,Arial,sans-serif;border:1px solid var(--line);padding:1px 6px}
+</style>
+</head>
+<body>
+<header>
+  <img src="/signature/img/l_group.png" alt="CSV Group">
+  <h1>Créer ma signature mail</h1>
+  <p>Remplissez vos informations, vérifiez l'aperçu, copiez, puis collez dans Outlook sur votre PC.</p>
+</header>
+
+<div class="wrap">
+  <form class="card" id="f" autocomplete="on">
+    <h2>1. Mes informations</h2>
+    <label>Ma société</label>
+    <div class="seg" id="seg">
+      <label><input type="radio" name="v" value="auto" checked>CSV Auto</label>
+      <label><input type="radio" name="v" value="met">CSV Métallerie</label>
+      <label><input type="radio" name="v" value="both">Les deux</label>
+    </div>
+    <label for="prenom">Prénom</label><input id="prenom" name="prenom" autocomplete="given-name" value="Axel">
+    <label for="nom">Nom</label><input id="nom" name="nom" autocomplete="family-name" value="Cochetel">
+    <label for="titre">Fonction</label><input id="titre" name="titre" autocomplete="organization-title" value="Gérant">
+    <label for="mobile">Téléphone professionnel <small>(facultatif)</small></label><input id="mobile" name="mobile" type="tel" inputmode="tel" value="06 32 77 86 22">
+    <label for="direct">Ligne directe <small>(facultatif)</small></label><input id="direct" name="direct" type="tel" inputmode="tel" value="01 69 23 32 19">
+    <label for="email">Adresse email</label><input id="email" name="email" type="email" autocomplete="email" value="acochetel@csvgroup.fr">
+    <p class="note">Exemple pré-rempli avec la signature d'Axel Cochetel : remplacez par vos informations.</p>
+  </form>
+
+  <section>
+    <div class="card">
+      <h2>2. Mon aperçu</h2>
+      <div class="prev"><div id="sig"></div></div>
+      <div class="actions">
+        <button type="button" class="primary" id="copy">Copier ma signature</button>
+                <span id="msg" role="status"></span>
+      </div>
+      <p class="note">Si la copie ne marche pas : sélectionnez l'aperçu à la souris, du logo jusqu'à l'adresse, puis <kbd>Ctrl</kbd>+<kbd>C</kbd>.</p>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h2>3. Coller dans Outlook</h2>
+      <ol>
+        <li>Ouvrez <b>Outlook</b> sur votre PC.</li>
+        <li>Cliquez sur <b>Fichier</b> en haut à gauche, puis <b>Options</b>, puis <b>Courrier</b>.</li>
+        <li>Cliquez sur le bouton <b>Signatures…</b></li>
+        <li>Cliquez sur <b>Nouveau</b> et nommez la signature « CSV ».</li>
+        <li>Cliquez dans la grande zone du bas et collez avec <kbd>Ctrl</kbd>+<kbd>V</kbd>.</li>
+        <li>À droite, choisissez « CSV » pour <b>Nouveaux messages</b> et pour <b>Réponses/transferts</b>.</li>
+        <li>Cliquez sur <b>OK</b>, puis encore sur <b>OK</b>. C'est fini.</li>
+      </ol>
+      <p class="note">Vous aviez déjà une signature ? Sélectionnez-la dans la liste et cliquez sur <b>Supprimer</b> avant l'étape 4.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+{
+const IMG_BASE = 'https://csvauto.fr/signature/img/';
+const DATA = {};
+const EXT = {"l_group": ".png", "h_met": ".png", "h_auto": ".png", "p_met": ".jpg", "p_auto": ".jpg"};
+const src = k => IMG_BASE + k + EXT[k];
+const F = "font-family:Montserrat,Arial,Helvetica,sans-serif";
+const URL_ = {met:'https://www.csvmetallerie.fr', pts:'https://www.points.fr/centre/csv-auto-mennecy/', car:'https://csvauto.fr', ucar:'https://ucar.fr/agence-location-vehicule/ucar-mennecy/1437', auto:'https://csvauto.fr'};
+const ALT = {met:'CSV Métallerie', pts:'Point S et Point S Glass', car:'CSV Carrosserie', ucar:'UCAR CSV Location'};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtTel = s => { const d = s.replace(/[^\d+]/g,''); let n = d.startsWith('+33') ? '0'+d.slice(3) : d; if (/^0\d{9}$/.test(n)) return n.replace(/(\d{2})(?=\d)/g,'$1 '); return s.trim(); };
+const telHref = s => { let d = s.replace(/[^\d+]/g,''); if (/^0\d{9}$/.test(d)) d = '+33'+d.slice(1); return 'tel:'+d; };
+
+const cell = (k, pad) => `<td width="110" valign="top" style="padding-right:${pad}px"><a href="${URL_[k]}" target="_blank" style="text-decoration:none"><img src="${src('p_'+k)}" width="110" height="87" alt="${ALT[k]}" style="display:block;border:0"></a></td>`;
+const head = (img, iw, ih, alt, url, color, w) => `<table cellpadding="0" cellspacing="0" border="0" width="${w}"><tr><td height="30" valign="bottom" align="center"><a href="${url}" target="_blank" style="text-decoration:none"><img src="${src(img)}" width="${iw}" height="${ih}" alt="${alt}" style="display:block;border:0;margin:0 auto"></a></td></tr></table><div style="width:${w}px;height:2px;background:${color};font-size:0;line-height:0;margin:5px 0 8px 0">&nbsp;</div>`;
+const addr = a => `<div style="${F};font-size:12px;line-height:16px;font-weight:500;color:#5F6B6E;padding-top:8px">${a}</div>`;
+const poleMet = last => `<td width="110" valign="top" style="padding-right:${last?0:20}px">${head('h_met',108,25,'CSV Métallerie',URL_.met,'#BC172D',110,'center')}<table cellpadding="0" cellspacing="0" border="0"><tr>${cell('met',0)}</tr></table>${addr('28 rue Lavoisier<br>91540 Mennecy')}</td>`;
+const poleAuto = () => `<td width="350" valign="top">${head('h_auto',116,26,'CSV Auto',URL_.auto,'#13100D',350,'center')}<a href="${URL_.auto}" target="_blank" style="text-decoration:none"><img src="${src('p_auto')}" width="350" height="87" alt="CSV Auto : Point S, CSV Carrosserie, UCAR CSV Location" style="display:block;border:0"></a>${addr('18 boulevard Charles de Gaulle<br>91540 Mennecy')}</td>`;
+
+function build(d){
+  const right = d.v === 'both' ? poleMet(false) + poleAuto() : d.v === 'met' ? poleMet(true) : poleAuto();
+  const rw = d.v === 'both' ? 480 : d.v === 'met' ? 110 : 350;
+  const lines = [];
+  if (d.mobile.trim()) lines.push(`<a href="${telHref(d.mobile)}" style="color:#13100D;text-decoration:none;font-weight:700">${esc(fmtTel(d.mobile))}</a>`);
+  if (d.direct.trim()) lines.push(`<a href="${telHref(d.direct)}" style="color:#13100D;text-decoration:none">${esc(fmtTel(d.direct))}</a>`);
+  if (d.email.trim()) lines.push(`<a href="mailto:${esc(d.email.trim())}" style="color:#BC172D;text-decoration:none">${esc(d.email.trim())}</a>`);
+  const name = esc((d.prenom.trim()+' '+d.nom.trim()).trim() || 'Prénom Nom');
+  return `<table cellpadding="0" cellspacing="0" border="0" width="${200+20+rw}" style="border-collapse:collapse;${F};color:#13100D"><tr>`+
+  `<td width="200" valign="bottom" style="padding:0 18px 0 0;border-right:2px solid #BC172D;${F}">`+
+  `<img src="${src('l_group')}" width="168" height="40" alt="CSV Group" style="display:block;border:0;margin:0 0 14px 0">`+
+  `<div style="${F};font-size:16px;line-height:20px;font-weight:700;color:#13100D">${name}</div>`+
+  (d.titre.trim() ? `<div style="${F};font-size:12px;line-height:18px;font-weight:600;color:#BC172D;letter-spacing:1.5px;text-transform:uppercase;padding-bottom:12px">${esc(d.titre.trim())}</div>` : `<div style="height:12px;font-size:0;line-height:0">&nbsp;</div>`)+
+  `<div style="${F};font-size:13px;line-height:20px;font-weight:500;color:#13100D">${lines.join('<br>')}</div></td>`+
+  `<td width="20">&nbsp;</td><td width="${rw}" valign="bottom"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr>${right}</tr></table></td></tr></table>`;
+}
+
+const f = document.getElementById('f'), out = document.getElementById('sig'), msg = document.getElementById('msg');
+const read = () => Object.fromEntries(new FormData(f));
+function render(){
+  const d = read();
+  document.querySelectorAll('#seg label').forEach(l => l.classList.toggle('on', l.querySelector('input').checked));
+  out.innerHTML = build(d);
+  try { localStorage.setItem('csv-sig', JSON.stringify(d)); } catch(e) {}
+}
+try { const s = JSON.parse(localStorage.getItem('csv-sig') || 'null'); if (s) for (const [k,v] of Object.entries(s)) { const el = f.elements[k]; if (!el) continue; if (el instanceof RadioNodeList) el.value = v; else el.value = v; } } catch(e) {}
+f.addEventListener('input', render); f.addEventListener('change', render);
+f.addEventListener('submit', e => e.preventDefault());
+render();
+
+const say = t => { msg.textContent = t; };
+document.getElementById('copy').addEventListener('click', async () => {
+  const s = getSelection(); const r = document.createRange(); r.selectNodeContents(out); s.removeAllRanges(); s.addRange(r);
+  let ok = false; try { ok = document.execCommand('copy'); } catch(e) {}
+  if (!ok) { try { await navigator.clipboard.write([new ClipboardItem({'text/html': new Blob([build(read())],{type:'text/html'}), 'text/plain': new Blob([out.innerText],{type:'text/plain'})})]); ok = true; } catch(e) {} }
+  s.removeAllRanges();
+  say(ok ? 'Signature copiée. Collez-la dans Outlook (étape 3).' : "Copie bloquée : sélectionnez la signature à la souris puis Ctrl+C.");
+});
+}
+</script>
+</body>
+</html>
