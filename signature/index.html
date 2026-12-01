@@ -104,7 +104,7 @@ kbd{font:600 14px Montserrat,Arial,sans-serif;border:1px solid var(--line);paddi
 {
 const IMG_BASE = 'https://csvauto.fr/signature/img/';
 const DATA = {};
-const EXT = {"l_group": ".png", "h_met": ".png", "h_auto": ".png", "p_met": ".jpg", "p_auto": ".jpg"};
+const EXT = {"l_group": ".png", "h_met": ".png", "h_auto": ".png", "p_met": ".jpg", "p_auto": ".jpg", "l_met_big": ".png", "p_met_big": ".jpg"};
 const src = k => IMG_BASE + k + EXT[k];
 const F = "font-family:Montserrat,Arial,Helvetica,sans-serif";
 const URL_ = {met:'https://www.csvmetallerie.fr', pts:'https://www.points.fr/centre/csv-auto-mennecy/', car:'https://csvauto.fr', ucar:'https://ucar.fr/agence-location-vehicule/ucar-mennecy/1437', auto:'https://csvauto.fr'};
@@ -120,8 +120,10 @@ const poleMet = last => `<td width="110" valign="top" style="padding-right:${las
 const poleAuto = () => `<td width="350" valign="top">${head('h_auto',116,26,'CSV Auto',URL_.auto,'#13100D',350,'center')}<a href="${URL_.auto}" target="_blank" style="text-decoration:none"><img src="${src('p_auto')}" width="350" height="87" alt="CSV Auto : Point S, CSV Carrosserie, UCAR CSV Location" style="display:block;border:0"></a>${addr('18 boulevard Charles de Gaulle<br>91540 Mennecy')}</td>`;
 
 function build(d){
-  const right = d.v === 'both' ? poleMet(false) + poleAuto() : d.v === 'met' ? poleMet(true) : poleAuto();
-  const rw = d.v === 'both' ? 480 : d.v === 'met' ? 110 : 350;
+  const metOnly = d.v === 'met';
+  const right = d.v === 'both' ? poleMet(false) + poleAuto() : metOnly ? `<td width="350" valign="bottom"><a href="${URL_.met}" target="_blank" style="text-decoration:none"><img src="${src('p_met_big')}" width="350" height="142" alt="CSV Métallerie" style="display:block;border:0"></a><div style="${F};font-size:12px;line-height:16px;font-weight:500;color:#5F6B6E;padding-top:8px;white-space:nowrap">28 rue Lavoisier, 91540 Mennecy</div></td>` : poleAuto();
+  const rw = d.v === 'both' ? 480 : 350;
+  const topLogo = metOnly ? `<a href="${URL_.met}" target="_blank" style="text-decoration:none"><img src="${src('l_met_big')}" width="168" height="39" alt="CSV Métallerie" style="display:block;border:0;margin:0 0 14px 0"></a>` : `<img src="${src('l_group')}" width="168" height="40" alt="CSV Group" style="display:block;border:0;margin:0 0 14px 0">`;
   const lines = [];
   if (d.mobile.trim()) lines.push(`<a href="${telHref(d.mobile)}" style="color:#13100D;text-decoration:none;font-weight:700">${esc(fmtTel(d.mobile))}</a>`);
   if (d.direct.trim()) lines.push(`<a href="${telHref(d.direct)}" style="color:#13100D;text-decoration:none">${esc(fmtTel(d.direct))}</a>`);
@@ -129,7 +131,7 @@ function build(d){
   const name = esc((d.prenom.trim()+' '+d.nom.trim()).trim() || 'Prénom Nom');
   return `<table cellpadding="0" cellspacing="0" border="0" width="${200+20+rw}" style="border-collapse:collapse;${F};color:#13100D"><tr>`+
   `<td width="200" valign="bottom" style="padding:0 18px 0 0;border-right:2px solid #BC172D;${F}">`+
-  `<img src="${src('l_group')}" width="168" height="40" alt="CSV Group" style="display:block;border:0;margin:0 0 14px 0">`+
+  topLogo+
   `<div style="${F};font-size:16px;line-height:20px;font-weight:700;color:#13100D">${name}</div>`+
   (d.titre.trim() ? `<div style="${F};font-size:12px;line-height:18px;font-weight:600;color:#BC172D;letter-spacing:1.5px;text-transform:uppercase;padding-bottom:12px">${esc(d.titre.trim())}</div>` : `<div style="height:12px;font-size:0;line-height:0">&nbsp;</div>`)+
   `<div style="${F};font-size:13px;line-height:20px;font-weight:500;color:#13100D">${lines.join('<br>')}</div></td>`+
