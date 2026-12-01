@@ -1,0 +1,19 @@
+# CSV Auto
+
+> Garage automobile à Mennecy (Essonne, 91540) qui regroupe quatre activités sur un même site, avec un seul accueil situé dans le bâtiment Carrosserie.
+
+- Adresse : 18 boulevard Charles de Gaulle, 91540 Mennecy
+- Téléphone : 01 69 23 32 19
+- Horaires : du lundi au vendredi, 8h30-12h et 13h30-18h30. Location : samedi 10h-12h.
+- Société : CSV AUTO (groupe CSV)
+
+## Activités
+
+- Mécanique et entretien, centre agréé Point S : révision constructeur, vidange, freinage, pneus, géométrie, pré-contrôle technique. Rendez-vous : https://www.points.fr/centre/csv-auto-mennecy/
+- Vitrage, Point S Glass : réparation et remplacement de pare-brise, calibrage des caméras ADAS. https://www.pointsglass-mennecy.fr
+- Carrosserie, CSV Carrosserie : réparation toutes marques, sinistres toutes assurances, peinture, débosselage, véhicule de courtoisie, enlèvement et livraison à domicile. Demande de devis en ligne : https://csvauto.fr/#carrosserie
+- Location de voitures et d'utilitaires, UCAR Mennecy : https://ucar.fr/agence-location-vehicule/ucar-mennecy/1437
+
+## Professionnels
+
+Entreprises, flottes, loueurs et assurances : interlocuteur dédié, espace de travail sur place, véhicule de courtoisie. https://csvauto.fr/#pro
