@@ -104,7 +104,7 @@ kbd{font:600 14px Montserrat,Arial,sans-serif;border:1px solid var(--line);paddi
 {
 const IMG_BASE = 'https://csvauto.fr/signature/img/';
 const DATA = {};
-const EXT = {"l_group": ".png", "h_met": ".png", "h_auto": ".png", "p_met": ".jpg", "p_auto": ".jpg", "l_met_big": ".png", "p_met_big": ".jpg"};
+const EXT = {"l_group": ".png", "h_met": ".png", "h_auto": ".png", "p_met": ".jpg", "p_auto": ".jpg", "l_met_big": ".png", "p_met_big": ".jpg", "i_web": ".png", "l_auto_big": ".png", "p_auto_big": ".jpg"};
 const src = k => IMG_BASE + k + EXT[k];
 const F = "font-family:Montserrat,Arial,Helvetica,sans-serif";
 const URL_ = {met:'https://www.csvmetallerie.fr', pts:'https://www.points.fr/centre/csv-auto-mennecy/', car:'https://csvauto.fr', ucar:'https://ucar.fr/agence-location-vehicule/ucar-mennecy/1437', auto:'https://csvauto.fr'};
@@ -115,15 +115,21 @@ const telHref = s => { let d = s.replace(/[^\d+]/g,''); if (/^0\d{9}$/.test(d)) 
 
 const cell = (k, pad) => `<td width="110" valign="top" style="padding-right:${pad}px"><a href="${URL_[k]}" target="_blank" style="text-decoration:none"><img src="${src('p_'+k)}" width="110" height="87" alt="${ALT[k]}" style="display:block;border:0"></a></td>`;
 const head = (img, iw, ih, alt, url, color, w) => `<table cellpadding="0" cellspacing="0" border="0" width="${w}"><tr><td height="30" valign="bottom" align="center"><a href="${url}" target="_blank" style="text-decoration:none"><img src="${src(img)}" width="${iw}" height="${ih}" alt="${alt}" style="display:block;border:0;margin:0 auto"></a></td></tr></table><div style="width:${w}px;height:2px;background:${color};font-size:0;line-height:0;margin:5px 0 8px 0">&nbsp;</div>`;
+const btn = url => `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr><td style="border:1px solid #BC172D;padding:4px 9px 4px 8px"><a href="${url}" target="_blank" style="${F};font-size:12px;line-height:14px;font-weight:700;color:#BC172D;text-decoration:none;white-space:nowrap"><img src="${src('i_web')}" width="13" height="13" alt="" style="vertical-align:-2px;border:0">&nbsp;&nbsp;Site web</a></td></tr></table>`;
+const addrBtn = (a, url) => `<table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;margin-top:8px"><tr><td valign="middle" style="${F};font-size:12px;line-height:16px;font-weight:500;color:#5F6B6E;white-space:nowrap">${a}</td><td valign="middle" align="right">${btn(url)}</td></tr></table>`;
 const addr = a => `<div style="${F};font-size:12px;line-height:16px;font-weight:500;color:#5F6B6E;padding-top:8px">${a}</div>`;
-const poleMet = last => `<td width="110" valign="top" style="padding-right:${last?0:20}px">${head('h_met',108,25,'CSV Métallerie',URL_.met,'#BC172D',110,'center')}<table cellpadding="0" cellspacing="0" border="0"><tr>${cell('met',0)}</tr></table>${addr('28 rue Lavoisier<br>91540 Mennecy')}</td>`;
-const poleAuto = () => `<td width="350" valign="top">${head('h_auto',116,26,'CSV Auto',URL_.auto,'#13100D',350,'center')}<a href="${URL_.auto}" target="_blank" style="text-decoration:none"><img src="${src('p_auto')}" width="350" height="87" alt="CSV Auto : Point S, CSV Carrosserie, UCAR CSV Location" style="display:block;border:0"></a>${addr('18 boulevard Charles de Gaulle<br>91540 Mennecy')}</td>`;
+const poleMet = last => `<td width="110" valign="top" style="padding-right:${last?0:20}px">${head('h_met',108,25,'CSV Métallerie',URL_.met,'#BC172D',110,'center')}<table cellpadding="0" cellspacing="0" border="0"><tr>${cell('met',0)}</tr></table>${addr('28 rue Lavoisier<br>91540 Mennecy')}<div style="height:8px;font-size:0;line-height:0">&nbsp;</div>${btn(URL_.met)}</td>`;
+const poleAuto = (solo) => `<td width="350" valign="top">${head('h_auto',116,26,'CSV Auto',URL_.auto,'#13100D',350,'center')}<a href="${URL_.auto}" target="_blank" style="text-decoration:none"><img src="${src('p_auto')}" width="350" height="87" alt="CSV Auto : Point S, CSV Carrosserie, UCAR CSV Location" style="display:block;border:0"></a>${solo ? addrBtn('18 boulevard Charles de Gaulle<br>91540 Mennecy', URL_.auto) : addr('18 boulevard Charles de Gaulle<br>91540 Mennecy') + '<div style="height:8px;font-size:0;line-height:0">&nbsp;</div>' + btn(URL_.auto)}</td>`;
 
 function build(d){
-  const metOnly = d.v === 'met';
-  const right = d.v === 'both' ? poleMet(false) + poleAuto() : metOnly ? `<td width="350" valign="bottom"><a href="${URL_.met}" target="_blank" style="text-decoration:none"><img src="${src('p_met_big')}" width="350" height="142" alt="CSV Métallerie" style="display:block;border:0"></a><div style="${F};font-size:12px;line-height:16px;font-weight:500;color:#5F6B6E;padding-top:8px;white-space:nowrap">28 rue Lavoisier, 91540 Mennecy</div></td>` : poleAuto();
-  const rw = d.v === 'both' ? 480 : 350;
-  const topLogo = metOnly ? `<a href="${URL_.met}" target="_blank" style="text-decoration:none"><img src="${src('l_met_big')}" width="168" height="39" alt="CSV Métallerie" style="display:block;border:0;margin:0 0 14px 0"></a>` : `<img src="${src('l_group')}" width="168" height="40" alt="CSV Group" style="display:block;border:0;margin:0 0 14px 0">`;
+  const metOnly = d.v === 'met', autoOnly = d.v === 'auto';
+  const right = d.v === 'both' ? poleMet(false) + poleAuto(false)
+    : metOnly ? `<td width="350" valign="bottom"><a href="${URL_.met}" target="_blank" style="text-decoration:none"><img src="${src('p_met_big')}" width="350" height="142" alt="CSV Métallerie" style="display:block;border:0"></a>${addrBtn('28 rue Lavoisier, 91540 Mennecy', URL_.met)}</td>`
+    : `<td width="480" valign="bottom"><a href="${URL_.auto}" target="_blank" style="text-decoration:none"><img src="${src('p_auto_big')}" width="480" height="120" alt="CSV Auto : Point S, CSV Carrosserie, UCAR CSV Location" style="display:block;border:0"></a>${addrBtn('18 boulevard Charles de Gaulle, 91540 Mennecy', URL_.auto)}</td>`;
+  const rw = metOnly ? 350 : 480;
+  const topLogo = metOnly ? `<a href="${URL_.met}" target="_blank" style="text-decoration:none"><img src="${src('l_met_big')}" width="168" height="39" alt="CSV Métallerie" style="display:block;border:0;margin:0 0 14px 0"></a>`
+    : autoOnly ? `<a href="${URL_.auto}" target="_blank" style="text-decoration:none"><img src="${src('l_auto_big')}" width="168" height="38" alt="CSV Auto" style="display:block;border:0;margin:0 0 14px 0"></a>`
+    : `<img src="${src('l_group')}" width="168" height="40" alt="CSV Group" style="display:block;border:0;margin:0 0 14px 0">`;
   const lines = [];
   if (d.mobile.trim()) lines.push(`<a href="${telHref(d.mobile)}" style="color:#13100D;text-decoration:none;font-weight:700">${esc(fmtTel(d.mobile))}</a>`);
   if (d.direct.trim()) lines.push(`<a href="${telHref(d.direct)}" style="color:#13100D;text-decoration:none">${esc(fmtTel(d.direct))}</a>`);
