@@ -1014,8 +1014,8 @@ p,li,summary,small{text-wrap:pretty}
           <li>Enlèvement et livraison à domicile</li>
         </ul>
       </div>
-      <form id="leadForm" name="carrosserie" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-        <input type="hidden" name="form-name" value="carrosserie"><p hidden><label>Ne pas remplir <input name="bot-field"></label></p>
+      <form id="leadForm" name="carrosserie" action="https://formsubmit.co/contact@csvgroup.fr" method="POST" enctype="multipart/form-data" novalidate>
+        <input type="hidden" name="_subject" value="[Carrosserie] Nouvelle demande de devis"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://csvauto.fr/merci.html"><p hidden><label>Ne pas remplir <input name="_honey"></label></p>
         <div class="field"><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="family-name" required></div>
         <div class="field"><label for="f-prenom">Prénom</label><input id="f-prenom" name="prenom" autocomplete="given-name" required></div>
         <div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" required></div>
@@ -1115,8 +1115,8 @@ p,li,summary,small{text-wrap:pretty}
           <li>Enlèvement et livraison du véhicule à domicile</li>
         </ul>
       </div>
-      <form id="proForm" name="professionnel" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-        <input type="hidden" name="form-name" value="professionnel"><p hidden><label>Ne pas remplir <input name="bot-field"></label></p>
+      <form id="proForm" name="professionnel" action="https://formsubmit.co/contact@csvgroup.fr" method="POST" enctype="multipart/form-data" novalidate>
+        <input type="hidden" name="_subject" value="[Pro] Nouvelle demande de rendez-vous"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://csvauto.fr/merci.html"><p hidden><label>Ne pas remplir <input name="_honey"></label></p>
         <div class="field full"><label for="p-act">Activité concernée</label>
           <select id="p-act" name="activite" required><option value="">Choisir</option><option>Mécanique</option><option>Vitrage</option><option>Carrosserie</option><option>Location</option><option>Plusieurs</option></select></div>
         <div class="field"><label for="p-nom">Nom</label><input id="p-nom" name="nom" autocomplete="family-name" required></div>
@@ -1346,11 +1346,12 @@ p,li,summary,small{text-wrap:pretty}
   dom.addEventListener('change',function(){da.hidden=!dom.checked;adr.required=dom.checked;});
   var PRICES={"Pare-chocs avant":[250,450],"Capot":[300,600],"Aile avant":[250,500],"Optiques":[150,400],"Rétroviseurs":[80,250],"Portière avant":[300,650],"Portière arrière":[300,650],"Toit et montants":[400,900],"Aile arrière":[300,700],"Pare-chocs arrière":[250,450],"Bas de caisse":[200,450],"Jantes":[80,200]};
   var f=document.getElementById('leadForm'),es=document.getElementById('estim');
-  var LIVE=/netlify\.app$|csv-?auto/.test(location.hostname);
+  var LIVE=/netlify\.app$|pages\.dev$|csvauto\.fr$/.test(location.hostname);
   function send(form,done){
     if(!LIVE){done(true);return;}
     var btn=form.querySelector('[type=submit]');btn.disabled=true;var t=btn.textContent;btn.textContent='Envoi en cours…';
-    shrink(form).then(function(fd){return fetch('/',{method:'POST',body:fd});}).then(function(r){btn.disabled=false;btn.textContent=t;done(r.ok);})
+    var nx=form.querySelector('[name=_next]');if(nx)nx.value=location.origin+'/merci.html';
+    shrinkFiles(form).then(function(){HTMLFormElement.prototype.submit.call(form);})
     .catch(function(){btn.disabled=false;btn.textContent=t;done(false);});
   }
   function shrinkOne(file){
@@ -1362,6 +1363,12 @@ p,li,summary,small{text-wrap:pretty}
         c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
         c.toBlob(function(b){res(b&&b.size<file.size?new File([b],file.name.replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'}):file);},'image/jpeg',0.8);};
       img.onerror=function(){URL.revokeObjectURL(url);res(file);};img.src=url;});
+  }
+  function shrinkFiles(form){
+    var jobs=[],total=0;
+    form.querySelectorAll('input[type=file]').forEach(function(inp){if(!inp.files.length)return;
+      jobs.push(Promise.all([].map.call(inp.files,shrinkOne)).then(function(fs){var dt=new DataTransfer();fs.forEach(function(f){dt.items.add(f);total+=f.size;});inp.files=dt.files;}));});
+    return Promise.all(jobs).then(function(){if(total>9500000)throw new Error('trop lourd');});
   }
   function shrink(form){
     var fd=new FormData(form),jobs=[];
