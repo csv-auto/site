@@ -109,7 +109,11 @@ nav a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--red)}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .hero .ctas .btn-line{color:#fff}
 .hero .ctas .btn-line:hover{background:#fff;color:#13100D;border-color:#fff}
-#top .wrap{padding-block:52px 112px}
+#top .wrap{padding-block:44px 104px;display:flex;flex-direction:column;align-items:flex-start;min-height:560px;box-sizing:border-box}
+#top .h1-split{display:contents}
+#top .wrap .h1-split em{order:20;margin-top:auto;padding-top:28px}
+#top .eyebrow{order:1}#top .h1-split span{order:2;margin-top:10px}#top .lead{order:3}#top .ctas{order:4}#top .proof{order:5}
+@media (max-width:760px){#top .wrap{min-height:0}#top .wrap .h1-split em{margin-top:28px;padding-top:0}}
 #top .h1-split{max-width:none;margin-top:10px;line-height:1.05}
 #top .h1-split span{display:block;white-space:nowrap;font-size:clamp(1.45rem,6.2vw,2.6rem)}
 #top .h1-split em{display:inline-block;white-space:nowrap;font-size:clamp(2rem,8.4vw,5.2rem);margin-top:4px}
