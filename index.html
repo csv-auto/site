@@ -97,6 +97,14 @@ nav a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--red)}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .hero .ctas .btn-line{color:#fff}
 .hero .ctas .btn-line:hover{background:#fff;color:#13100D;border-color:#fff}
+#top .wrap{padding-block:52px 112px}
+#top .h1-split{max-width:none;margin-top:10px;line-height:1.05}
+#top .h1-split span{display:block;white-space:nowrap;font-size:clamp(1.45rem,6.2vw,2.6rem)}
+#top .h1-split em{display:inline-block;white-space:nowrap;font-size:clamp(2rem,8.4vw,5.2rem);margin-top:4px}
+#top .lead{margin-top:14px}
+#top .ctas{margin-top:22px}
+#top .proof{flex-direction:column;gap:6px;margin-top:22px;padding-left:12px;border-left:2px solid var(--red)}
+#top .proof span{display:flex;gap:10px;align-items:baseline}#top .proof b{min-width:110px;margin:0}
 .proof{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px;font-size:var(--s1);color:#D6DCDD}
 .proof b{color:#fff;font-size:var(--s2)}
 .proof i{font-style:normal}
@@ -135,6 +143,8 @@ section.dark{background:var(--band);color:var(--band-fg)}
 .metier .soon{position:absolute;right:12px;top:12px;background:var(--red);color:var(--red-ink);font:700 .72rem var(--text);letter-spacing:.08em;text-transform:uppercase;padding:5px 9px}
 .metier .body{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
 .metier h3{font-size:var(--s4)}
+@media (min-width:761px){.float-rdv{display:none!important}}
+.metier h3 .soon.in{position:static;display:inline-block;vertical-align:middle;margin-left:8px;transform:translateY(-2px)}
 .metier ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .metier li{display:flex;gap:10px;font-size:.95rem}
 .metier li::before{content:"";flex:none;width:7px;height:7px;margin-top:.6em;background:var(--red);transform:skewX(-18deg)}
@@ -189,6 +199,9 @@ section.dark{background:var(--band);color:var(--band-fg)}
 .rating span{color:var(--muted)}
 .marquee{overflow:hidden;touch-action:pan-y;cursor:grab;padding-inline:max(16px,calc((100% - var(--wrap))/2));-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .track{display:flex;gap:16px;width:max-content;will-change:transform}
+.logo-track>span{flex:0 0 200px;height:104px;display:grid;place-items:center;background:#fff}
+.logo-track img{width:var(--w);max-width:85%;height:auto;display:block;pointer-events:none}
+@media (max-width:760px){.logo-track>span{flex-basis:150px;height:80px}.logo-track img{width:calc(var(--w)*.7)}}
 .marquee::-webkit-scrollbar{display:none}
 .marquee.drag{cursor:grabbing;user-select:none}
 @keyframes slide{to{transform:translateX(-50%)}}
@@ -345,15 +358,7 @@ input,select{font:500 var(--s2) var(--text);padding:12px;border:1px solid var(--
 .st h3{font-size:var(--s4);margin:4px 0 6px}
 .st p{color:var(--muted)}
 
-.ba{position:relative;aspect-ratio:16/9;max-width:100%;overflow:hidden;background:#000;user-select:none}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ba-before{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
-.ba-before img{filter:grayscale(1) contrast(.85) brightness(.85)}
-.ba-lab{position:absolute;top:14px;background:rgba(11,9,8,.75);color:#fff;font:700 var(--s1) var(--text);letter-spacing:.08em;text-transform:uppercase;padding:6px 10px}
-.ba-lab.l{left:14px}.ba-lab.r{right:14px}
-.ba-handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;transform:translateX(-50%);pointer-events:none}
-.ba-handle i{position:absolute;top:50%;left:50%;width:44px;height:44px;border-radius:50%;background:var(--red);transform:translate(-50%,-50%);box-shadow:0 4px 14px rgba(0,0,0,.4)}
-.ba-handle i::before{content:"‹ ›";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:700 1.1rem var(--text)}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 
 .mini{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px}
@@ -500,11 +505,14 @@ header .wrap{padding-block:18px}
 .wait article{background:var(--paper);border:1px solid var(--line);padding:22px;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
 .wait svg{width:44px;height:44px;fill:none;stroke:var(--red);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .wait h3{font-size:var(--s4)}.wait p{color:var(--muted);font-size:.95rem;margin-top:4px}
-.trust{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-@media (max-width:760px){.trust{grid-template-columns:repeat(3,1fr)}}
-.trust span{height:72px;display:grid;place-items:center;border:1px dashed #C5CCCD;color:var(--muted);font:600 .8rem var(--text);letter-spacing:.08em;text-transform:uppercase;background:var(--paper)}
+.trust{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media (max-width:760px){.trust{grid-template-columns:repeat(3,1fr);gap:8px}.trust>span{height:80px}.trust img{width:calc(var(--w)*.6)}}
+.trust span{height:104px;display:grid;place-items:center;background:#fff;overflow:hidden}
+.trust img{width:var(--w);max-width:90%;height:auto;display:block}
 textarea{font:500 var(--s2) var(--text);padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);width:100%;box-sizing:border-box;resize:vertical}
-.photos3{grid-column:1/-1;min-width:0;border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.photos3{grid-column:1/-1;min-width:0;border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:520px){.photos3{grid-template-columns:repeat(2,1fr)}}
+.photos3 legend em{color:var(--muted)!important;font-weight:500}
 .photos3 legend{font-size:var(--s1);font-weight:700;margin-bottom:8px;padding:0}
 .photos3 legend em{font-style:normal;color:var(--red);margin-left:6px}
 .ph3{position:relative;display:block;cursor:pointer}
@@ -545,6 +553,12 @@ footer .who-btn:not(.pro){color:#fff}
 @media (max-width:860px){.wait.two{grid-template-columns:1fr}}
 .pro-band{background:var(--red);color:#fff}
 .pro-band .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;padding-block:44px}
+.pro-band .wrap>*{margin-inline:26px}
+@media (max-width:760px){.pro-band .wrap>*{margin-inline:16px}}
+.trust-sec .wrap{padding-block:0 72px}
+.trust-box{border:2px solid var(--red);border-top:0;padding:28px 24px 26px;background:#fff}
+.trust-l{margin:0 0 16px;font:600 .8rem var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+@media (max-width:760px){.trust-box{padding:16px 14px 18px}}
 .pro-band .eyebrow{color:#fff;opacity:.85}
 .pro-band h2{font-size:var(--s5);margin-top:6px;color:#fff}
 .pro-band p{margin-top:6px;color:rgba(255,255,255,.88)}
@@ -565,7 +579,6 @@ footer .who-btn:not(.pro){color:#fff}
 
 /* Angles droits partout (sauf pastilles numerotees) */
 *,*::before,*::after{border-radius:0!important}
-.ba-handle i,.step-nav button i,.mpin,.mlegend i{border-radius:50%!important}
 
 .m-cta{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;background:var(--red);color:#fff;text-decoration:none;font:700 var(--s2) var(--text);border:2px solid var(--red)}
 .m-cta::after{content:none}
@@ -629,7 +642,6 @@ p,li,summary,small{text-wrap:pretty}
 .q b{font-size:1.0625rem}.q span{font-size:.9375rem}
 .metier .soon{font-size:.8rem}
 .tag{font-size:clamp(.8rem,1.15vw,1rem)}
-.trust span{font-size:.875rem}
 .ph3-box b{font-size:1rem}.ph3-box i{font-size:.875rem}
 .ok .mock{font-size:.9rem}
 .std small{font-size:.75rem}
@@ -673,6 +685,36 @@ p,li,summary,small{text-wrap:pretty}
 .nw{white-space:nowrap}
 @media (min-width:760px){.one-l{white-space:nowrap}}
 .legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+.spaces{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:760px){.spaces{grid-template-columns:1fr}}
+.space{margin:0;background:var(--paper);border:1px solid var(--line)}
+.space-media{aspect-ratio:16/10;overflow:hidden;background:#13100D}
+.space-media img,.space-media video{width:100%;height:100%;object-fit:cover;display:block}
+.space figcaption{padding:20px 22px 22px}
+.space h3{font-size:var(--s4);margin-top:4px}.space p{color:var(--muted);margin-top:4px}
+.stay{display:grid;grid-template-columns:1.3fr 1fr;height:min(460px,calc(100vh - 220px));min-height:380px;border:1px solid var(--line);background:var(--paper)}
+.stay-media{overflow:hidden;background:#13100D}.stay-media img{width:100%;height:100%;object-fit:cover;display:block}
+.stay-txt{display:flex;flex-direction:column}
+.stay-in{flex:1;padding:28px 32px;display:flex;flex-direction:column;justify-content:center}
+.stay-in h2{font-size:var(--s5);margin-top:6px}.stay-in p{color:var(--muted);margin-top:8px}
+.stay-dom{display:grid;grid-template-columns:40px 1fr;gap:16px;background:var(--red);color:#fff;padding:24px 32px}
+.stay-dom svg{width:40px;height:40px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stay-dom h3{font-size:var(--s4);color:#fff}.stay-dom p{color:rgba(255,255,255,.92);margin-top:2px}
+.stay-dom .m-cta{display:inline-block;margin-top:12px;background:#fff;color:var(--red);border-color:#fff}
+.stay-dom .m-cta:hover{background:transparent;color:#fff}
+@media (max-width:860px){.stay{grid-template-columns:1fr;height:auto}.stay-media{aspect-ratio:16/10}.stay-in{padding:22px}.stay-dom{padding:22px}}
+.spaces.one{grid-template-columns:1fr}
+.space.wide{display:grid;grid-template-columns:1.5fr 1fr;align-items:center}
+.space.wide .space-media{height:100%;min-height:300px;aspect-ratio:auto}
+.space.wide figcaption{padding:28px 32px}
+@media (max-width:760px){.space.wide{grid-template-columns:1fr}.space.wide .space-media{min-height:0;aspect-ratio:16/10}.space.wide figcaption{padding:20px 22px 22px}}
+.dom-band{margin-top:20px;display:grid;grid-template-columns:44px 1fr auto;gap:18px;align-items:center;background:var(--red);color:#fff;padding:22px 24px}
+.dom-band svg{width:44px;height:44px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dom-band h3{font-size:var(--s4);color:#fff}.dom-band p{color:rgba(255,255,255,.9);margin-top:2px}
+.dom-band .m-cta{background:#fff;color:var(--red);border-color:#fff;margin:0}
+.dom-band .m-cta:hover{background:transparent;color:#fff}
+@media (max-width:760px){.dom-band{grid-template-columns:44px 1fr}.dom-band .m-cta{grid-column:1/-1;justify-self:start}}
 </style>
 
 </head><body>
@@ -708,16 +750,15 @@ p,li,summary,small{text-wrap:pretty}
 <div data-view="accueil">
 
   <section class="hero home" id="top">
-    <div class="bg ph" data-label=""><img src="img/hero.webp" alt="Technicien réglant un véhicule depuis son ordinateur à l'atelier" onerror="this.remove()"></div>
+    <div class="bg ph" data-label=""><img src="img/hero.webp" alt="L'atelier CSV Auto à Mennecy" onerror="this.remove()"></div>
     <div class="wrap">
       <span class="eyebrow">Mennecy · Essonne</span>
-      <h1>Tout pour votre voiture. <em>Une seule adresse.</em></h1>
+      <h1 class="h1-split"><span>Tout pour votre voiture.</span> <em>Une seule adresse.</em></h1>
       <p class="lead">Mécanique, pare-brise, carrosserie et location de véhicules, boulevard Charles de Gaulle.</p>
       <div class="ctas">
         <button class="btn btn-red" type="button" data-rdv>Prendre rendez-vous</button>
-        <a class="btn btn-line" href="#nous-trouver" data-go="nous-trouver">Nous trouver</a>
       </div>
-      <div class="proof"><span><b>4,2/5</b><i>494 avis Google</i></span><span><b>Lun. au ven.</b><i>8h30-12h / 13h30-18h30</i></span><span><b>Accueil</b><i>bâtiment Carrosserie</i></span></div>
+      <div class="proof"><span><b>4,2/5</b><i>494 avis Google</i></span><span><b>Lun. au ven.</b><i>8h30-12h / 13h30-18h30</i></span><span><b>Accueil</b><i>Bâtiment Carrosserie</i></span></div>
     </div>
   </section>
 
@@ -731,13 +772,13 @@ p,li,summary,small{text-wrap:pretty}
         <span><b>Impact, fissure</b><span>Franchise offerte jusqu'à 100 €</span></span></a>
       <a class="q" href="#carrosserie">
         <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 21l3-7c1-2 2-3 4-3h12c2 0 3 1 4 3l3 7v5H4z"/><circle cx="10" cy="26" r="2.5"/><circle cx="24" cy="26" r="2.5"/><path d="M14 16l3 3 3-3"/></svg>
-        <span><b>Choc, rayure</b><span>Nouveau&nbsp;! Devis gratuit</span></span></a>
+        <span><b>Choc, rayure</b><span>Nouveau&nbsp;! Demande de devis en ligne</span></span></a>
       <a class="q" href="https://ucar.fr/fr/agences/mennecy-91540" target="_blank" rel="noopener">
-        <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="11" cy="17" r="6"/><path d="M17 17h13M26 17v5M22 17v3"/></svg>
+        <svg viewBox="0 0 34 34" aria-hidden="true"><g transform="rotate(25 11 18)"><rect x="5" y="6" width="12" height="17" rx="5.5"/><path d="M8.5 13.5h5M8.5 17h5M8.5 20.5h5" stroke-width="1.5"/><path d="M9.5 23v7.5l1.5 1.5 1.5-1.5v-1.5h-1v-1.2h1V23"/></g><path d="M16 7.1C17.8 2.2 23.4 1.6 25.7 6.9" stroke-width="1.2"/><g transform="rotate(-12 27 13)"><path d="M23.5 8.5l1.7-1.7h3.6l1.7 1.7V19h-7z"/><path d="M25 15.8v-1.6h4v1.6z" stroke-width="1.3"/><path d="M25.7 14.2l.5-1.3h1.6l.5 1.3" stroke-width="1.3"/></g></svg>
         <span><b>Louer un véhicule</b><span>Voiture ou utilitaire</span></span></a>
-      <a class="q q-dom" href="#form" data-go="form">
+      <a class="q q-dom" href="#" data-rdv>
         <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M5 17L17 7l12 10"/><path d="M8 15v13h18V15"/><path d="M14 28v-7h6v7"/></svg>
-        <span><b>Service à domicile</b><span>Enlèvement du véhicule chez vous</span></span></a>
+        <span><b>Service à domicile</b><span>Enlèvement et livraison chez vous</span></span></a>
     </div>
   </div>
 
@@ -761,9 +802,9 @@ p,li,summary,small{text-wrap:pretty}
             <a class="m-cta" href="https://www.pointsglass-mennecy.fr" target="_blank" rel="noopener">Prendre rendez-vous</a></div>
         </article>
         <article class="metier">
-          <div class="ph" data-label="Photo atelier carrosserie"><img src="img/carrosserie-card.webp" alt="Carrossier peignant une aile rouge au pistolet" onerror="this.remove()"><div class="badge"><img src="img/logo-carrosserie.webp" alt="CSV Carrosserie" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'CSV Carrosserie'}))"></div><span class="soon">Nouveau</span></div>
-          <div class="body"><h3>Carrosserie</h3>
-            <ul><li>Sinistres, toutes assurances</li><li>Peinture et débosselage</li><li>Véhicule de courtoisie</li><li>Enlèvement à domicile</li></ul>
+          <div class="ph" data-label="Photo atelier carrosserie"><img src="img/carrosserie-card.webp" alt="Carrossier peignant une aile rouge au pistolet" onerror="this.remove()"><div class="badge"><img src="img/logo-carrosserie.webp" alt="CSV Carrosserie" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'CSV Carrosserie'}))"></div></div>
+          <div class="body"><h3>Carrosserie <span class="soon in">Nouveau</span></h3>
+            <ul><li>Sinistres, toutes assurances</li><li>Peinture et débosselage</li><li>Véhicule de courtoisie</li><li>Enlèvement et livraison à domicile</li></ul>
             <a class="m-cta" href="#form" data-go="form">Demander un devis</a></div>
         </article>
         <article class="metier">
@@ -777,22 +818,47 @@ p,li,summary,small{text-wrap:pretty}
     </div>
   </section>
 
-
-  <section class="block alt" id="sur-place">
+  <section class="block alt" id="avis">
     <div class="wrap">
-      <div class="sec-head"><div><span class="eyebrow">Pendant l'intervention</span><h2>Prise en charge à domicile,<br>ou attente sur place.</h2></div></div>
-      <div class="wait two">
-        <article><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20L20 8l14 12"/><path d="M10 17v15h20V17"/><path d="M17 32v-8h6v8"/></svg><div><h3>Service à domicile</h3><p>Enlèvement de votre véhicule directement à votre domicile.</p></div></article>
-        <article><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 22v-6a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v6"/><path d="M5 22h30v8H5zM9 30v4M31 30v4"/></svg><div><h3>Espace d'attente</h3><p>Un espace calme pour patienter ou travailler pendant l'intervention.</p></div></article>
+      <div class="sec-head">
+        <div><span class="eyebrow">Avis clients</span><h2>Ils nous confient leur voiture.</h2></div>
+        <div class="rating"><b>4,2/5</b><span>494 avis Google<br>Point S, Point S Glass et UCAR Mennecy</span></div>
+      </div>
+    </div>
+    <div class="marquee" id="marquee"><div class="track" id="track"></div></div>
+  </section>
+
+  <section class="block" id="sur-place">
+    <div class="wrap">
+      <div class="stay">
+        <div class="stay-media"><img src="img/salle-particuliers.webp" alt="Espace d'attente : fauteuils, table haute et tabourets" loading="lazy"></div>
+        <div class="stay-txt">
+          <div class="stay-in"><span class="eyebrow">Pendant l'intervention</span><h2>Attendez au calme.</h2><p>Un espace d'attente confortable vous accueille.</p></div>
+          <div class="stay-dom"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20L20 8l14 12"/><path d="M10 17v15h20V17"/><path d="M17 32v-8h6v8"/></svg><div><h3>Service à domicile</h3><p>Enlèvement et livraison de votre véhicule à domicile.</p></div></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="block" id="nous-trouver">
+  <section class="pro-band" id="pros">
+    <div class="wrap">
+      <div><span class="eyebrow">Professionnels</span><h2>Entreprise, flotte, loueur ou assurance&nbsp;?</h2><p>Un interlocuteur et un suivi dédiés aux véhicules d'entreprise.</p></div>
+      <a class="btn pro-cta" href="#pro">Espace professionnels</a>
+    </div>
+  </section>
+  <section class="trust-sec" id="confiance">
+    <div class="wrap">
+      <div class="trust-box"><p class="trust-l">Ils nous font déjà confiance</p>
+      <div class="trust" aria-label="Loueurs et gestionnaires de flotte partenaires"><span><img src="img/partenaires/ayvens.webp" alt="Ayvens" style="--w:9.01rem"></span><span><img src="img/partenaires/arval.webp" alt="Arval" style="--w:8.39rem"></span><span><img src="img/partenaires/sixt.webp" alt="Sixt" style="--w:6.33rem"></span><span><img src="img/partenaires/athlon.webp" alt="Athlon" style="--w:8.66rem"></span><span><img src="img/partenaires/avis.webp" alt="Avis" style="--w:7.32rem"></span><span><img src="img/partenaires/bpce.webp" alt="Groupe BPCE" style="--w:7.32rem"></span><span><img src="img/partenaires/dlm.webp" alt="DLM Location" style="--w:6.63rem"></span><span><img src="img/partenaires/europcar.webp" alt="Europcar" style="--w:8.00rem"></span><span><img src="img/partenaires/fatec.webp" alt="Fatec" style="--w:7.97rem"></span><span><img src="img/partenaires/francecars.webp" alt="France Cars" style="--w:8.79rem"></span><span><img src="img/partenaires/rentacar.webp" alt="Rent A Car" style="--w:4.13rem"></span><span><img src="img/partenaires/mobilize.webp" alt="Mobilize" style="--w:8.31rem"></span><span><img src="img/partenaires/alliance.webp" alt="Alliance Location" style="--w:6.24rem"></span><span><img src="img/partenaires/aramisauto.webp" alt="Aramisauto" style="--w:10.00rem"></span><span><img src="img/partenaires/ulocation.webp" alt="U Location" style="--w:7.34rem"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="nous-trouver">
     <div class="wrap">
       <div class="sec-head">
         <div><span class="eyebrow">Nous trouver</span><h2 class="addr">18 boulevard Charles de Gaulle<br>91540 MENNECY</h2></div>
-        <p>Les ateliers sont côte à côte.<br><b class="acc">Accueil général dans le bâtiment Carrosserie.</b><br>Parking client devant.</p>
+        <p>Les ateliers sont côte à côte.<br>Parking client devant.</p>
       </div>
       <figure class="map" style="margin:0">
         <div class="shot"><img src="img/facade-crop.webp" alt="Les bâtiments CSV Auto à Mennecy : Point S à gauche, CSV Carrosserie au centre, UCAR CSV Location à droite" width="2560" height="912"></div>
@@ -819,34 +885,11 @@ p,li,summary,small{text-wrap:pretty}
       </ol>
       <div class="find">
         <a class="btn btn-red" href="https://www.google.com/maps/search/?api=1&amp;query=18+Boulevard+Charles+de+Gaulle+91540+Mennecy" target="_blank" rel="noopener">Itinéraire</a>
-        <p><span class="nw">Lun. au ven. 8h30-12h / 13h30-18h30</span><br><span class="nw">Accueil général&nbsp;: bâtiment Carrosserie</span></p>
+        <p><span class="nw">Lun. au ven. 8h30-12h / 13h30-18h30</span><br><span class="nw">Accueil général&nbsp;: Bâtiment Carrosserie</span></p>
       </div>
     </div>
   </section>
 
-  <section class="pro-band" id="pros">
-    <div class="wrap">
-      <div><span class="eyebrow">Professionnels</span><h2>Entreprise, flotte, loueur ou assurance&nbsp;?</h2><p>Un interlocuteur et un suivi dédiés aux véhicules d'entreprise.</p></div>
-      <a class="btn pro-cta" href="#pro">Espace professionnels</a>
-    </div>
-  </section>
-
-  <section class="block" id="confiance" hidden>
-    <div class="wrap">
-      <div class="sec-head"><div><span class="eyebrow">Ils nous font confiance</span><h2 class="one-l">Entreprises, assureurs et partenaires.</h2></div></div>
-      <div class="trust" aria-label="Logos des entreprises partenaires (à venir)"><span>Logo</span><span>Logo</span><span>Logo</span><span>Logo</span><span>Logo</span><span>Logo</span></div>
-    </div>
-  </section>
-
-  <section class="block alt">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><span class="eyebrow">Avis clients</span><h2>Ils nous confient leur voiture.</h2></div>
-        <div class="rating"><b>4,2/5</b><span>494 avis Google<br>Point S, Point S Glass et UCAR Mennecy</span></div>
-      </div>
-    </div>
-    <div class="marquee" id="marquee"><div class="track" id="track"></div></div>
-  </section>
 </div>
 
 <!-- ============ CARROSSERIE ============ -->
@@ -859,19 +902,18 @@ p,li,summary,small{text-wrap:pretty}
       <p class="lead">Choc, rayure, sinistre.<br>Réparation toutes marques, avec un véhicule de courtoisie.</p>
       <p class="acc-note">Accueil général dans ce bâtiment · Lun. au ven. 8h30-12h / 13h30-18h30</p>
       <div class="ctas">
-        <a class="btn btn-red" href="#form" data-go="form">Demander un devis gratuit</a>
-        <a class="btn btn-line" href="#c-zones" data-go="c-zones">Montrer la zone abîmée</a>
+        <a class="btn btn-red" href="#form" data-go="form">Demander un devis en ligne</a>
       </div>
     </div>
   </section>
 
   <div class="wrap quick">
     <div class="quick-grid assure">
-      <div class="q"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M9 4h12l6 6v20H9z"/><path d="M21 4v6h6M13 17h10M13 22h10M13 27h6"/></svg><span><b>Devis gratuit</b><span>Réponse rapide</span></span></div>
+      <div class="q"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M9 4h12l6 6v20H9z"/><path d="M21 4v6h6M13 17h10M13 22h10M13 27h6"/></svg><span><b>Demande de devis en ligne</b><span>Réponse rapide</span></span></div>
       <div class="q"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4l11 4v8c0 7-5 12-11 14C11 28 6 23 6 16V8z"/><path d="M12 17l4 4 7-8"/></svg><span><b>Toutes assurances</b><span>Démarches gérées</span></span></div>
-      <div class="q"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 21l3-7c1-2 2-3 4-3h12c2 0 3 1 4 3l3 7v5H4z"/><circle cx="10" cy="26" r="2.5"/><circle cx="24" cy="26" r="2.5"/></svg><span><b>Toutes marques</b><span>Tous modèles</span></span></div>
-      <div class="q"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="11" cy="17" r="6"/><path d="M17 17h13M26 17v5M22 17v3"/></svg><span><b>Véhicule de courtoisie</b><span>Pendant les travaux</span></span></div>
-      <div class="q q-dom"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M5 17L17 7l12 10"/><path d="M8 15v13h18V15"/><path d="M14 28v-7h6v7"/></svg><span><b>Service à domicile</b><span>Enlèvement chez vous</span></span></div>
+      <div class="q"><svg viewBox="1 4 32 26" aria-hidden="true"><path d="M4.6 23.5H3.4c-.6 0-1-.4-1-1v-3.2c0-1.1.8-2 1.8-2.2l4.4-.9 3.5-4c.6-.7 1.5-1.1 2.4-1.1h7.2c1 0 1.9.5 2.4 1.3l2.7 3.8 3 .7c1 .2 1.8 1.1 1.8 2.2v3.2c0 .6-.4 1-1 1h-1.3"/><path d="M10.4 23.5h12.2"/><path d="M9.6 16.2h16l-2.4-3.3c-.3-.4-.8-.7-1.3-.7h-6.6c-.5 0-.9.2-1.2.5z"/><path d="M17.2 12.2v4"/><circle cx="7.5" cy="23.5" r="2.6"/><circle cx="25.5" cy="23.5" r="2.6"/></svg><span><b>Toutes marques</b><span>Tous modèles</span></span></div>
+      <div class="q"><svg viewBox="0 0 34 34" aria-hidden="true"><g transform="rotate(25 11 18)"><rect x="5" y="6" width="12" height="17" rx="5.5"/><path d="M8.5 13.5h5M8.5 17h5M8.5 20.5h5" stroke-width="1.5"/><path d="M9.5 23v7.5l1.5 1.5 1.5-1.5v-1.5h-1v-1.2h1V23"/></g><path d="M16 7.1C17.8 2.2 23.4 1.6 25.7 6.9" stroke-width="1.2"/><g transform="rotate(-12 27 13)"><path d="M23.5 8.5l1.7-1.7h3.6l1.7 1.7V19h-7z"/><path d="M25 15.8v-1.6h4v1.6z" stroke-width="1.3"/><path d="M25.7 14.2l.5-1.3h1.6l.5 1.3" stroke-width="1.3"/></g></svg><span><b>Véhicule de courtoisie</b><span>Pendant les travaux</span></span></div>
+      <div class="q q-dom"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M5 17L17 7l12 10"/><path d="M8 15v13h18V15"/><path d="M14 28v-7h6v7"/></svg><span><b>Service à domicile</b><span>Enlèvement et livraison</span></span></div>
     </div>
   </div>
 
@@ -879,11 +921,11 @@ p,li,summary,small{text-wrap:pretty}
     <div class="wrap">
       <div class="sec-head"><div><span class="eyebrow">Prestations</span><h2>Du petit choc au sinistre.</h2></div><p>Particuliers et professionnels, véhicules légers et utilitaires.</p></div>
       <div class="svc-grid">
-        <article class="svc2"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 26l4-9c1-3 3-4 6-4h8c3 0 5 1 6 4l4 9v6H6z"/><path d="M22 8l-3 6 4 1-3 6"/></svg><h3>Réparation après accident</h3><p>Remise en état complète après sinistre.</p></article>
+        <article class="svc2"><svg viewBox="0 6 34 24" aria-hidden="true"><g transform="translate(-1 3) scale(.8)" style="stroke-width:2.25"><path d="M4.6 23.5H3.4c-.6 0-1-.4-1-1v-3.2c0-1.1.8-2 1.8-2.2l4.4-.9 3.5-4c.6-.7 1.5-1.1 2.4-1.1h7.2c1 0 1.9.5 2.4 1.3l2.7 3.8 3 .7c1 .2 1.8 1.1 1.8 2.2v3.2c0 .6-.4 1-1 1h-1.3"/><path d="M10.4 23.5h12.2"/><path d="M9.6 16.2h16l-2.4-3.3c-.3-.4-.8-.7-1.3-.7h-6.6c-.5 0-.9.2-1.2.5z"/><path d="M17.2 12.2v4"/><circle cx="7.5" cy="23.5" r="2.6"/><circle cx="25.5" cy="23.5" r="2.6"/></g><path d="M29.2 14.4 L30.1 16.8 L32.5 16.0 L31.1 18.2 L33.3 19.5 L30.8 19.8 L31.0 22.4 L29.2 20.6 L27.4 22.4 L27.6 19.8 L25.1 19.5 L27.3 18.2 L25.9 16.0 L28.3 16.8z"/></svg><h3>Réparation après accident</h3><p>Remise en état complète après sinistre.</p></article>
         <article class="svc2"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 28c6-10 22-10 28 0"/><path d="M14 22c2 3 10 3 12 0"/><path d="M20 6v8M16 10l4 4 4-4"/></svg><h3>Débosselage</h3><p>Petits chocs et grêle, sans repeindre quand c'est possible.</p></article>
         <article class="svc2"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 11h15a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3H9z"/><path d="M27 15h6M33 12v6"/><path d="M14 11V6h6v5"/><path d="M14 19l-3 15h6l2-15"/><path d="M36 9l2-1M36 21l2 1"/></svg><h3>Peinture</h3><p>Raccord teinte d'origine, élément ou véhicule complet.</p></article>
         <article class="svc2"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 30L30 6"/><path d="M12 30L34 8"/><path d="M28 30l2-4 4-2-4-2-2-4-2 4-4 2 4 2z"/></svg><h3>Rayures &amp; impacts</h3><p>Lustrage, retouche, rénovation de jantes.</p></article>
-        <article class="svc2"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="12" width="28" height="18" rx="3"/><path d="M12 12V9h16v3M15 21h10"/></svg><h3>Pare-chocs &amp; plastiques</h3><p>Réparés plutôt que remplacés quand c'est possible.</p></article>
+        <article class="svc2"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M10.8 13l1.8-4c.3-.6.8-.9 1.4-.9h6c.6 0 1.1.3 1.4.9l1.8 4"/><path d="M6.2 19.5V15c0-1.1.9-2 2-2h17.6c1.1 0 2 .9 2 2v4.5"/><path d="M9 16.2h3M22 16.2h3"/><rect x="3" y="19.5" width="28" height="5" rx="1.6"/><path d="M13 22h8"/><path d="M7.5 24.5v2.2h3v-2.2M23.5 24.5v2.2h3v-2.2"/></svg><h3>Pare-chocs &amp; plastiques</h3><p>Réparés plutôt que remplacés quand c'est possible.</p></article>
         <article class="svc2"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 8h18l6 6v18H8z"/><path d="M14 20l4 4 8-8"/></svg><h3>Remise en état avant restitution</h3><p>Fin de leasing ou de LOA, avant revente.</p></article>
       </div>
     </div>
@@ -950,24 +992,11 @@ p,li,summary,small{text-wrap:pretty}
           </div>
         </div>
         <ol class="steps-list">
-          <li class="st is-on" data-n="1"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="10" width="30" height="22" rx="3"/><circle cx="20" cy="21" r="6"/><path d="M14 10l2-4h8l2 4"/></svg><div><b>Étape 1</b><h3>Vous remplissez le formulaire</h3><p>Remplissez le formulaire en entier.<br><strong>Attention&nbsp;: au moins 3 photos des dégâts</strong> (face et les deux côtés).</p></div></li>
-          <li class="st" data-n="2"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 10h30v20H5z"/><path d="M5 10l15 12 15-12"/></svg><div><b>Étape 2</b><h3>Nous vous envoyons le devis</h3><p>Un devis détaillé et gratuit, avec une date de dépose.<br>Vous validez, ou pas.</p></div></li>
-          <li class="st" data-n="3"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="14" cy="20" r="7"/><path d="M21 20h15M31 20v6M26 20v4"/></svg><div><b>Étape 3</b><h3>Vous déposez le véhicule</h3><p>Ou nous l'enlevons à votre domicile.<br>Un véhicule de courtoisie est à votre disposition.</p></div></li>
+          <li class="st is-on" data-n="1"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="10" width="30" height="22" rx="3"/><circle cx="20" cy="21" r="6"/><path d="M14 10l2-4h8l2 4"/></svg><div><b>Étape 1</b><h3>Vous remplissez le formulaire</h3><p>Remplissez le formulaire en entier.<br>Ajoutez si possible des photos des dégâts (face et les deux côtés).</p></div></li>
+          <li class="st" data-n="2"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 10h30v20H5z"/><path d="M5 10l15 12 15-12"/></svg><div><b>Étape 2</b><h3>Nous vous envoyons le devis</h3><p>Un devis détaillé, avec une date de dépose.<br>Vous validez, ou pas.</p></div></li>
+          <li class="st" data-n="3"><svg viewBox="0 0 34 34" aria-hidden="true"><g transform="rotate(25 11 18)"><rect x="5" y="6" width="12" height="17" rx="5.5"/><path d="M8.5 13.5h5M8.5 17h5M8.5 20.5h5" stroke-width="1.5"/><path d="M9.5 23v7.5l1.5 1.5 1.5-1.5v-1.5h-1v-1.2h1V23"/></g><path d="M16 7.1C17.8 2.2 23.4 1.6 25.7 6.9" stroke-width="1.2"/><g transform="rotate(-12 27 13)"><path d="M23.5 8.5l1.7-1.7h3.6l1.7 1.7V19h-7z"/><path d="M25 15.8v-1.6h4v1.6z" stroke-width="1.3"/><path d="M25.7 14.2l.5-1.3h1.6l.5 1.3" stroke-width="1.3"/></g></svg><div><b>Étape 3</b><h3>Vous déposez le véhicule</h3><p>Ou nous venons le chercher chez vous.<br>Un véhicule de courtoisie est à votre disposition.</p></div></li>
           <li class="st" data-n="4"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 26l4-9c1-3 3-4 6-4h8c3 0 5 1 6 4l4 9v6H6z"/><path d="M15 23l4 4 7-8"/></svg><div><b>Étape 4</b><h3>Vous récupérez votre voiture</h3><p>Réparée, contrôlée et nettoyée.<br>Nous gérons le dossier avec l'assurance.</p></div></li>
         </ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="block dark" id="c-avant-apres">
-    <div class="wrap">
-      <div class="sec-head"><div><span class="eyebrow">Avant / après</span><h2>Le résultat, en un glissement.</h2></div></div>
-      <div class="ba" id="ba">
-        <img src="img/carrosserie.webp" alt="Après réparation" class="ba-after">
-        <div class="ba-before" id="baBefore"><img src="img/carrosserie.webp" alt="Avant réparation"></div>
-        <span class="ba-lab l">Avant</span><span class="ba-lab r">Après</span>
-        <div class="ba-handle" id="baHandle" aria-hidden="true"><i></i></div>
-        <input type="range" id="baRange" min="0" max="100" value="50" aria-label="Comparer avant et après">
       </div>
     </div>
   </section>
@@ -976,13 +1005,13 @@ p,li,summary,small{text-wrap:pretty}
     <div class="wrap form-wrap">
       <div>
         <span class="eyebrow">Estimation en ligne</span>
-        <h2 style="font-size:var(--s5);margin-top:8px">Obtenez un devis chiffré gratuit.</h2>
-        <p style="color:var(--muted);margin-top:12px">Cochez les zones abîmées.<br>Ajoutez 3 photos.<br>Nous vous répondons rapidement.</p>
+        <h2 style="font-size:var(--s5);margin-top:8px">Demandez votre devis en ligne.</h2>
+        <p style="color:var(--muted);margin-top:12px">Cochez les zones abîmées.<br>Ajoutez vos photos si possible.<br>Nous vous répondons rapidement.</p>
         <ul class="mini">
           <li>Sans engagement</li>
           <li>Toutes assurances</li>
           <li>Véhicule de courtoisie</li>
-          <li>Enlèvement à domicile</li>
+          <li>Enlèvement et livraison à domicile</li>
         </ul>
       </div>
       <form id="leadForm" name="carrosserie" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" novalidate>
@@ -990,21 +1019,21 @@ p,li,summary,small{text-wrap:pretty}
         <div class="field"><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="family-name" required></div>
         <div class="field"><label for="f-prenom">Prénom</label><input id="f-prenom" name="prenom" autocomplete="given-name" required></div>
         <div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" required></div>
-        <div class="field"><label for="f-mail">E-mail</label><input id="f-mail" name="mail" type="email" autocomplete="email" required></div>
-        <div class="field"><label for="f-immat">Immatriculation</label><input id="f-immat" name="immat" placeholder="AB-123-CD" required></div>
-        <div class="field"><label for="f-km">Kilométrage</label><input id="f-km" name="km" type="number" inputmode="numeric" min="0" placeholder="Ex. 85000" required></div>
-        <div class="field full"><label for="f-zones">Zones abîmées</label><input id="f-zones" name="zones" readonly placeholder="Sélectionnez-les sur le schéma plus haut"></div>
-        <div class="field"><label for="f-assureur">Assurance</label><input id="f-assureur" name="assureur" placeholder="Nom de votre assureur" required></div>
+        <div class="field"><label for="f-mail">E-mail</label><input id="f-mail" name="mail" type="email" autocomplete="email"></div>
+        <div class="field"><label for="f-immat">Immatriculation</label><input id="f-immat" name="immat" placeholder="AB-123-CD"></div>
+        <div class="field"><label for="f-km">Kilométrage</label><input id="f-km" name="km" type="number" inputmode="numeric" min="0" placeholder="Ex. 85000"></div>
+        <div class="field full"><label for="f-zones">Zones abîmées</label><input id="f-zones" name="zones" placeholder="Cochez le schéma ou décrivez les dégâts"></div>
+        <div class="field"><label for="f-assureur">Assurance</label><input id="f-assureur" name="assureur" placeholder="Nom de votre assureur"></div>
         <div class="field"><label for="f-assu">Prise en charge</label>
           <select id="f-assu" name="assu"><option>Oui, sinistre déclaré</option><option>Pas encore déclaré</option><option>Non, à mes frais</option><option>Je ne sais pas</option></select></div>
-        <fieldset class="photos3 full"><legend>Photos des dégâts <em>3 obligatoires</em></legend>
-          <label class="ph3"><input type="file" name="photo_face" accept="image/*" required><span class="ph3-box"><b>Face</b><i>Ajouter</i></span></label>
-          <label class="ph3"><input type="file" name="photo_gauche" accept="image/*" required><span class="ph3-box"><b>Côté gauche</b><i>Ajouter</i></span></label>
-          <label class="ph3"><input type="file" name="photo_droit" accept="image/*" required><span class="ph3-box"><b>Côté droit</b><i>Ajouter</i></span></label>
+        <fieldset class="photos3 full"><legend>Photos des dégâts <em>conseillé : face et deux côtés</em></legend>
+          <label class="ph3"><input type="file" name="photo_face" accept="image/*"><span class="ph3-box"><b>Face</b><i>Ajouter</i></span></label>
+          <label class="ph3"><input type="file" name="photo_gauche" accept="image/*"><span class="ph3-box"><b>Côté gauche</b><i>Ajouter</i></span></label>
+          <label class="ph3"><input type="file" name="photo_droit" accept="image/*"><span class="ph3-box"><b>Côté droit</b><i>Ajouter</i></span></label>
+          <label class="ph3 more"><input id="f-photos" type="file" name="photos" accept="image/*,.pdf" multiple><span class="ph3-box"><b>+ Autres fichiers</b><i>Ajouter</i></span></label>
         </fieldset>
-        <div class="field full"><label for="f-photos">Autres photos <span style="font-weight:500;color:var(--muted)">(facultatif)</span></label><input id="f-photos" name="photos" type="file" accept="image/*" multiple></div>
         <div class="thumbs full" id="thumbs"></div>
-        <label class="chk field full" for="f-dom"><input id="f-dom" name="domicile" type="checkbox"> Je souhaite l'enlèvement de mon véhicule à domicile</label>
+        <label class="chk field full" for="f-dom"><input id="f-dom" name="domicile" type="checkbox"> Je souhaite l'enlèvement et/ou la livraison de mon véhicule à domicile</label>
         <div class="field full" id="domAddr" hidden><label for="f-adr">Adresse de prise en charge</label><input id="f-adr" name="adresse" autocomplete="street-address"></div>
         <label class="chk field full" for="f-ok"><input id="f-ok" type="checkbox" required> J'accepte d'être recontacté par CSV Auto.</label>
         <div class="field full"><button class="btn btn-red" type="submit" id="submitBtn">Demander un devis</button></div>
@@ -1021,7 +1050,7 @@ p,li,summary,small{text-wrap:pretty}
         <details><summary>Où se trouve l'accueil&nbsp;?</summary><p>Dans le bâtiment Carrosserie, au centre du site.<br>C'est l'accueil général pour la mécanique, le vitrage, la carrosserie et la location, ouvert du lundi au vendredi, 8h30-12h / 13h30-18h30.</p></details>
         <details><summary>Travaillez-vous avec toutes les assurances&nbsp;?</summary><p>Oui, toutes compagnies.<br>Nous échangeons avec votre assureur et l'expert pour vous éviter les démarches.</p></details>
         <details><summary>Faut-il avancer les frais&nbsp;?</summary><p>Selon votre contrat.<br>Dans la plupart des cas de sinistre pris en charge, nous traitons directement avec l'assureur.</p></details>
-        <details><summary>Proposez-vous un service à domicile&nbsp;?</summary><p>Oui, nous enlevons votre véhicule à votre domicile.<br>Cochez l'option dans le formulaire de devis.</p></details>
+        <details><summary>Proposez-vous un service à domicile&nbsp;?</summary><p>Oui, nous venons chercher votre véhicule chez vous et vous le livrons une fois réparé.<br>Cochez l'option dans le formulaire de devis.</p></details>
         <details><summary>Puis-je avoir un véhicule pendant les travaux&nbsp;?</summary><p>Oui, un véhicule de courtoisie peut vous être proposé.<br>Selon votre contrat d'assurance, il est pris en charge ou payant.<br>Si besoin, une location UCAR est aussi possible sur le même site.</p></details>
         <details><summary>Puis-je attendre sur place&nbsp;?</summary><p>Oui&nbsp;: un espace d'attente pour les particuliers, et un bureau pour les professionnels qui veulent travailler pendant l'intervention.</p></details>
         <details><summary>Quels véhicules prenez-vous en charge&nbsp;?</summary><p>Toutes marques, tous modèles&nbsp;: voitures et utilitaires légers, récents ou anciens, thermiques, hybrides et électriques.</p></details>
@@ -1049,16 +1078,28 @@ p,li,summary,small{text-wrap:pretty}
     <div class="quick-grid assure">
       <div class="q"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="11" r="5"/><path d="M7 29c1-6 5-9 10-9s9 3 10 9"/></svg><span><b>Un seul interlocuteur</b><span>Pour tous vos véhicules</span></span></div>
       <div class="q"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="6" y="7" width="22" height="15" rx="2"/><path d="M3 27h28M14 22v5M20 22v5"/></svg><span><b>Bureau sur place</b><span>Travaillez pendant l'intervention</span></span></div>
-      <div class="q"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="11" cy="17" r="6"/><path d="M17 17h13M26 17v5M22 17v3"/></svg><span><b>Véhicule de courtoisie</b><span>Ou location UCAR sur place</span></span></div>
-      <div class="q"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M5 17L17 7l12 10"/><path d="M8 15v13h18V15"/><path d="M14 28v-7h6v7"/></svg><span><b>Service à domicile</b><span>Enlèvement chez vous</span></span></div>
+      <div class="q"><svg viewBox="0 0 34 34" aria-hidden="true"><g transform="rotate(25 11 18)"><rect x="5" y="6" width="12" height="17" rx="5.5"/><path d="M8.5 13.5h5M8.5 17h5M8.5 20.5h5" stroke-width="1.5"/><path d="M9.5 23v7.5l1.5 1.5 1.5-1.5v-1.5h-1v-1.2h1V23"/></g><path d="M16 7.1C17.8 2.2 23.4 1.6 25.7 6.9" stroke-width="1.2"/><g transform="rotate(-12 27 13)"><path d="M23.5 8.5l1.7-1.7h3.6l1.7 1.7V19h-7z"/><path d="M25 15.8v-1.6h4v1.6z" stroke-width="1.3"/><path d="M25.7 14.2l.5-1.3h1.6l.5 1.3" stroke-width="1.3"/></g></svg><span><b>Véhicule de courtoisie</b><span>Ou location UCAR sur place</span></span></div>
+      <div class="q"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M5 17L17 7l12 10"/><path d="M8 15v13h18V15"/><path d="M14 28v-7h6v7"/></svg><span><b>Service à domicile</b><span>Enlèvement et livraison</span></span></div>
     </div>
   </div>
 
-  <section class="block" id="p-confiance" hidden>
+  <section class="block alt" id="p-espace">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Espace professionnels</span><h2>Votre bureau pendant l'intervention.</h2></div></div>
+      <div class="spaces one">
+        <figure class="space wide">
+          <div class="space-media"><video src="img/salle-pro.mp4" poster="img/salle-pro-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Espace professionnels : grande table de travail et salon"></video></div>
+          <figcaption><span class="eyebrow">Sur place</span><h3>Espace de travail</h3><p>Ne perdez pas de temps.<br>Travaillez sur place pendant qu'on s'occupe de votre véhicule.<br>Un espace vous est dédié.</p></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="p-confiance">
     <div class="wrap">
       <div class="sec-head"><div><span class="eyebrow">Ils nous font confiance</span><h2>Des entreprises qui nous confient leur flotte.</h2></div></div>
-      <div class="trust" aria-label="Logos des entreprises partenaires (à venir)"><span>Logo</span><span>Logo</span><span>Logo</span><span>Logo</span><span>Logo</span><span>Logo</span></div>
     </div>
+    <div class="marquee" id="logoMarquee"><div class="track logo-track" id="logoTrack"><span><img src="img/partenaires/ayvens.webp" alt="Ayvens" style="--w:9.01rem"></span><span><img src="img/partenaires/arval.webp" alt="Arval" style="--w:8.39rem"></span><span><img src="img/partenaires/sixt.webp" alt="Sixt" style="--w:6.33rem"></span><span><img src="img/partenaires/athlon.webp" alt="Athlon" style="--w:8.66rem"></span><span><img src="img/partenaires/avis.webp" alt="Avis" style="--w:7.32rem"></span><span><img src="img/partenaires/bpce.webp" alt="Groupe BPCE" style="--w:7.32rem"></span><span><img src="img/partenaires/dlm.webp" alt="DLM Location" style="--w:6.63rem"></span><span><img src="img/partenaires/europcar.webp" alt="Europcar" style="--w:8.00rem"></span><span><img src="img/partenaires/fatec.webp" alt="Fatec" style="--w:7.97rem"></span><span><img src="img/partenaires/francecars.webp" alt="France Cars" style="--w:8.79rem"></span><span><img src="img/partenaires/rentacar.webp" alt="Rent A Car" style="--w:4.13rem"></span><span><img src="img/partenaires/mobilize.webp" alt="Mobilize" style="--w:8.31rem"></span><span><img src="img/partenaires/alliance.webp" alt="Alliance Location" style="--w:6.24rem"></span><span><img src="img/partenaires/aramisauto.webp" alt="Aramisauto" style="--w:10.00rem"></span><span><img src="img/partenaires/ulocation.webp" alt="U Location" style="--w:7.34rem"></span></div></div>
   </section>
 
   <section class="block alt" id="p-form">
@@ -1071,7 +1112,7 @@ p,li,summary,small{text-wrap:pretty}
           <li>Devis et suivi par véhicule</li>
           <li>Bureau sur place pendant l'intervention</li>
           <li>Véhicule de courtoisie</li>
-          <li>Enlèvement du véhicule à domicile</li>
+          <li>Enlèvement et livraison du véhicule à domicile</li>
         </ul>
       </div>
       <form id="proForm" name="professionnel" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" novalidate>
@@ -1082,17 +1123,17 @@ p,li,summary,small{text-wrap:pretty}
         <div class="field"><label for="p-prenom">Prénom</label><input id="p-prenom" name="prenom" autocomplete="given-name" required></div>
         <div class="field full"><label for="p-ent">Entreprise</label><input id="p-ent" name="entreprise" autocomplete="organization" required></div>
         <div class="field"><label for="p-tel">Téléphone</label><input id="p-tel" name="tel" type="tel" autocomplete="tel" required></div>
-        <div class="field"><label for="p-mail">E-mail</label><input id="p-mail" name="mail" type="email" autocomplete="email" required></div>
-        <div class="field"><label for="p-immat">Immatriculation</label><input id="p-immat" name="immat" placeholder="AB-123-CD" required></div>
-        <div class="field"><label for="p-km">Kilométrage</label><input id="p-km" name="km" type="number" inputmode="numeric" min="0" placeholder="Ex. 85000" required></div>
+        <div class="field"><label for="p-mail">E-mail</label><input id="p-mail" name="mail" type="email" autocomplete="email"></div>
+        <div class="field"><label for="p-immat">Immatriculation</label><input id="p-immat" name="immat" placeholder="AB-123-CD"></div>
+        <div class="field"><label for="p-km">Kilométrage</label><input id="p-km" name="km" type="number" inputmode="numeric" min="0" placeholder="Ex. 85000"></div>
         <div class="field full"><label for="p-loueur">Loueur <span style="font-weight:500;color:var(--muted)">(si concerné)</span></label>
-          <select id="p-loueur" name="loueur"><option>Non concerné</option><option>Arval</option><option>Ayvens (ex-ALD Automotive / LeasePlan)</option><option>Leasys</option><option>Free2Move Lease</option><option>Alphabet</option><option>Athlon</option><option>Volkswagen Financial Services</option><option>Mobilize Financial Services</option><option value="autre">Autre loueur</option></select></div>
+          <select id="p-loueur" name="loueur"><option>Non concerné</option><option>Ayvens</option><option>Arval</option><option>Sixt</option><option>Athlon</option><option>Avis</option><option>Groupe BPCE</option><option>DLM Location</option><option>Europcar</option><option>Fatec</option><option>France Cars</option><option>Rent A Car</option><option>Mobilize</option><option>Alliance Location</option><option>Aramisauto</option><option>U Location</option><option value="autre">Autre (à préciser)</option></select></div>
         <div class="field full" id="p-autre-wrap" hidden><label for="p-autre">Nom du loueur</label><input id="p-autre" name="loueur_autre"></div>
         <div class="field full"><label for="p-pj">Photos ou pièces jointes</label><input id="p-pj" name="pj" type="file" accept="image/*,.pdf" multiple></div>
         <div class="field full"><label for="p-msg">Votre besoin</label><textarea id="p-msg" name="message" rows="3" placeholder="Entretien, sinistre, pare-brise, plusieurs véhicules…"></textarea></div>
         <label class="chk field full" for="p-ok"><input id="p-ok" type="checkbox" required> J'accepte d'être recontacté par CSV Auto.</label>
         <div class="field full"><button class="btn btn-red" type="submit">Envoyer ma demande</button></div>
-        <p class="ok" id="proOk" hidden>Merci, votre demande est bien envoyée.<br>Nous vous rappelons pour fixer le rendez-vous.<br><small style="font-weight:500;color:var(--muted)">(Maquette&nbsp;: formulaire non relié)</small></p>
+        <p class="ok" id="proOk" hidden>Merci, votre demande est bien envoyée.<br>Nous vous rappelons pour fixer le rendez-vous.</p>
       </form>
     </div>
   </section>
@@ -1109,7 +1150,7 @@ p,li,summary,small{text-wrap:pretty}
       <div class="f2-col">
         <h4>Adresse</h4>
         <address>18 boulevard Charles de Gaulle<br>91540 Mennecy</address>
-        <p class="f-acc">Accueil général&nbsp;:<br>bâtiment Carrosserie</p>
+        <p class="f-acc">Accueil général&nbsp;:<br>Bâtiment Carrosserie</p>
         <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=18+Boulevard+Charles+de+Gaulle+91540+Mennecy" target="_blank" rel="noopener">Itinéraire</a>
       </div>
       <div class="f2-col">
@@ -1139,7 +1180,7 @@ p,li,summary,small{text-wrap:pretty}
     <div class="choices">
       <a class="choice" href="https://www.points.fr/centre/csv-auto-mennecy/" target="_blank" rel="noopener"><b>Entretien ou réparation</b><span>Mécanique · Point S</span></a>
       <a class="choice" href="https://www.pointsglass-mennecy.fr" target="_blank" rel="noopener"><b>Pare-brise ou vitre</b><span>Vitrage · Point S Glass</span></a>
-      <a class="choice" href="#form" data-go="form" data-close><b>Carrosserie</b><span>Nouveau&nbsp;! Devis gratuit en ligne</span></a>
+      <a class="choice" href="#form" data-go="form" data-close><b>Carrosserie</b><span>Nouveau&nbsp;! Demande de devis en ligne</span></a>
       <a class="choice" href="https://ucar.fr/fr/agences/mennecy-91540" target="_blank" rel="noopener"><b>Location de véhicule</b><span>UCAR</span></a>
     </div>
     <div class="ivr">
@@ -1194,8 +1235,8 @@ p,li,summary,small{text-wrap:pretty}
     d.querySelector('p').textContent=r[2];d.querySelector('small b').textContent=r[0];return d;}
   reviews.forEach(function(r){track.appendChild(card(r));});
   reviews.forEach(function(r){var c=card(r);c.setAttribute('aria-hidden','true');track.appendChild(c);});
-  (function(){
-    var mq=document.getElementById('marquee'),half=0,off=0,vel=0,paused=0,last=0,hover=false,down=false,x0=0,o0=0,lx=0,lt=0,speed=0.045;
+  function marq(mq,track,label){
+    var half=0,off=0,vel=0,paused=0,last=0,hover=false,down=false,x0=0,o0=0,lx=0,lt=0,speed=0.045;
     var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
     function measure(){half=track.scrollWidth/2;}
     function hold(ms){paused=performance.now()+(ms||3000);}
@@ -1215,9 +1256,14 @@ p,li,summary,small{text-wrap:pretty}
     mq.addEventListener('pointerup',up);mq.addEventListener('pointercancel',up);
     mq.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){off+=320;hold();}if(e.key==='ArrowLeft'){off-=320;hold();}});
     window.addEventListener('resize',measure);
-    mq.setAttribute('tabindex','0');mq.setAttribute('aria-label','Avis clients, faire défiler horizontalement');
+    mq.setAttribute('tabindex','0');mq.setAttribute('aria-label',label);
     requestAnimationFrame(tick);
-  })();
+  }
+  marq(document.getElementById('marquee'),track,'Avis clients, faire défiler horizontalement');
+  var lt2=document.getElementById('logoTrack');
+  if(lt2){var kids=[].slice.call(lt2.children);kids.forEach(function(k){var c=k.cloneNode(true);c.setAttribute('aria-hidden','true');lt2.appendChild(c);});
+    lt2.querySelectorAll('img').forEach(function(i){i.draggable=false;});
+    marq(document.getElementById('logoMarquee'),lt2,'Partenaires, faire défiler horizontalement');}
 
   var views=document.querySelectorAll('[data-view]');
   var nav=document.getElementById('nav'),btn=document.getElementById('menuBtn'),rdv=document.getElementById('rdv'),flt=document.getElementById('floatRdv');
@@ -1251,7 +1297,10 @@ p,li,summary,small{text-wrap:pretty}
     var g=e.target.closest('[data-go]');
     if(g){e.preventDefault();closeMenu();rdv.hidden=true;var id=g.getAttribute('data-go');var el=document.getElementById(id);
       if(!el||el.closest('[hidden]'))show((id==='form'||id.indexOf('c-')===0)?'carrosserie':(id.indexOf('p-')===0?'pro':'accueil'),id);else goTo(el,true);return;}
-    if(e.target.closest('[data-rdv]')){closeMenu();rdv.hidden=false;rdv.querySelector('.close').focus();return;}
+    var rb=e.target.closest('[data-rdv]');
+    if(rb&&!rb.closest('[data-view="accueil"]')){var cur=document.querySelector('[data-view="carrosserie"]').hidden?(document.querySelector('[data-view="pro"]').hidden?'':'p-form'):'form';
+      if(cur){closeMenu();rdv.hidden=true;goTo(document.getElementById(cur),true);return;}}
+    if(rb){closeMenu();rdv.hidden=false;rdv.querySelector('.close').focus();return;}
     if(e.target.closest('[data-close]')||e.target===rdv){rdv.hidden=true;}
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape')rdv.hidden=true;});
@@ -1265,7 +1314,7 @@ p,li,summary,small{text-wrap:pretty}
   function render(){
     document.querySelectorAll('.car .z').forEach(function(el){el.classList.toggle('on',picked.indexOf(el.getAttribute('data-z'))>-1);});
     zl.querySelectorAll('.zbtn').forEach(function(b){b.setAttribute('aria-pressed',picked.indexOf(b.textContent)>-1?'true':'false');});
-    var t=picked.length?picked.join(', '):'Aucune zone';zp.textContent=t;zf.value=picked.join(', ');
+    var t=picked.length?picked.join(', '):'Aucune zone';zp.textContent=t;var auto=picked.join(', '),cur=zf.value,rest=cur.indexOf(zf._auto||'')===0?cur.slice((zf._auto||'').length):(cur?' '+cur:'');rest=rest.replace(/^[\s,.]+/,'');zf.value=auto+(auto&&rest?'. ':'')+rest;zf._auto=auto;
   }
   document.querySelectorAll('.car .z').forEach(function(el){
     el.addEventListener('click',function(){toggle(el.getAttribute('data-z'));});
@@ -1288,11 +1337,9 @@ p,li,summary,small{text-wrap:pretty}
     var t=document.querySelector('.st[data-n="'+n+'"]');t.scrollIntoView({behavior:'smooth',block:'center'});});});
   sts.forEach(function(s){s.addEventListener('click',function(){lock=Date.now()+900;setStep(+s.getAttribute('data-n'));s.scrollIntoView({behavior:'smooth',block:'center'});});});
   cur=1;
-  var r=document.getElementById('baRange'),bb=document.getElementById('baBefore'),bh=document.getElementById('baHandle');
-  r.addEventListener('input',function(){bb.style.clipPath='inset(0 '+(100-r.value)+'% 0 0)';bh.style.left=r.value+'%';});
   var fp=document.getElementById('f-photos'),th=document.getElementById('thumbs');
-  fp.addEventListener('change',function(){th.innerHTML='';Array.prototype.slice.call(fp.files,0,6).forEach(function(f){var i=document.createElement('img');i.alt=f.name;i.src=URL.createObjectURL(f);th.appendChild(i);});});
-  document.querySelectorAll('.ph3 input').forEach(function(inp){inp.addEventListener('change',function(){var l=inp.closest('.ph3'),bx=l.querySelector('.ph3-box');
+  fp.addEventListener('change',function(){var bx=fp.closest('.ph3').querySelector('.ph3-box');fp.closest('.ph3').classList.toggle('has',fp.files.length>0);bx.querySelector('i').textContent=fp.files.length?fp.files.length+' fichier'+(fp.files.length>1?'s':''):'Ajouter';th.innerHTML='';Array.prototype.slice.call(fp.files,0,6).forEach(function(f){var i=document.createElement('img');i.alt=f.name;i.src=URL.createObjectURL(f);th.appendChild(i);});});
+  document.querySelectorAll('.ph3:not(.more) input').forEach(function(inp){inp.addEventListener('change',function(){var l=inp.closest('.ph3'),bx=l.querySelector('.ph3-box');
     if(inp.files&&inp.files[0]){bx.style.backgroundImage='url('+URL.createObjectURL(inp.files[0])+')';l.classList.add('has');bx.querySelector('i').textContent='Changer';}
     else{bx.style.backgroundImage='';l.classList.remove('has');bx.querySelector('i').textContent='Ajouter';}});});
   var dom=document.getElementById('f-dom'),da=document.getElementById('domAddr'),adr=document.getElementById('f-adr');
@@ -1303,9 +1350,38 @@ p,li,summary,small{text-wrap:pretty}
   function send(form,done){
     if(!LIVE){done(true);return;}
     var btn=form.querySelector('[type=submit]');btn.disabled=true;var t=btn.textContent;btn.textContent='Envoi en cours…';
-    fetch('/',{method:'POST',body:new FormData(form)}).then(function(r){btn.disabled=false;btn.textContent=t;done(r.ok);})
+    shrink(form).then(function(fd){return fetch('/',{method:'POST',body:fd});}).then(function(r){btn.disabled=false;btn.textContent=t;done(r.ok);})
     .catch(function(){btn.disabled=false;btn.textContent=t;done(false);});
   }
+  function shrinkOne(file){
+    return new Promise(function(res){
+      if(!file||!/^image\//.test(file.type)||file.size<600000){res(file);return;}
+      var url=URL.createObjectURL(file),img=new Image();
+      img.onload=function(){var M=1600,w=img.naturalWidth,h=img.naturalHeight,k=Math.min(1,M/Math.max(w,h));
+        var c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+        c.toBlob(function(b){res(b&&b.size<file.size?new File([b],file.name.replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'}):file);},'image/jpeg',0.8);};
+      img.onerror=function(){URL.revokeObjectURL(url);res(file);};img.src=url;});
+  }
+  function shrink(form){
+    var fd=new FormData(form),jobs=[];
+    form.querySelectorAll('input[type=file]').forEach(function(inp){
+      if(!inp.files.length)return;var n=inp.name;fd.delete(n);
+      jobs.push(Promise.all([].map.call(inp.files,shrinkOne)).then(function(fs){fs.forEach(function(f){fd.append(n,f,f.name);});}));});
+    return Promise.all(jobs).then(function(){var t=0;fd.forEach(function(v){if(v instanceof Blob)t+=v.size;});
+      if(t>7500000)throw new Error('trop lourd');return fd;});
+  }
+  ['f-immat','p-immat'].forEach(function(id){var el=document.getElementById(id);if(!el)return;
+    el.setAttribute('maxlength','12');el.setAttribute('autocapitalize','characters');el.setAttribute('autocomplete','off');
+    el.addEventListener('input',function(){var raw=el.value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+      if(/^[A-Z]/.test(raw)){raw=raw.slice(0,7);
+        var a=raw.slice(0,2),b=raw.slice(2,5),c=raw.slice(5,7);el.value=a+(b?'-'+b:'')+(c?'-'+c:'');}
+      else{el.value=el.value.toUpperCase();}});});
+  ['f-tel','p-tel'].forEach(function(id){var el=document.getElementById(id);if(!el)return;el.setAttribute('maxlength','17');
+    el.addEventListener('input',function(){var v=el.value,d=v.replace(/\D/g,'');
+      if(/^\s*(\+|00)/.test(v)){if(v.trim().indexOf('00')===0)d=d.slice(2);var cc=d.slice(0,2),r=d.slice(2,11);
+        el.value='+'+cc+(r?' '+r.slice(0,1)+(r.length>1?' '+r.slice(1).match(/.{1,2}/g).join(' '):''):'');}
+      else{d=d.slice(0,10);el.value=d?d.match(/.{1,2}/g).join(' '):'';}});});
   function fail(){alert('L\'envoi n\'a pas abouti. Merci de réessayer ou de nous appeler au 01 69 23 32 19.');}
   f.addEventListener('submit',function(e){e.preventDefault();if(!f.checkValidity()){f.reportValidity();return;}
     send(f,function(ok){if(!ok){fail();return;}
