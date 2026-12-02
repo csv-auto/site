@@ -107,43 +107,52 @@ kbd{font:600 14px Montserrat,Arial,sans-serif;border:1px solid var(--line);paddi
 const IMG_BASE = 'https://csvauto.fr/signature/img/';
 const DATA = {};
 const EXT = {"l_group": ".png", "h_met": ".png", "h_auto": ".png", "p_met": ".jpg", "p_auto": ".jpg", "l_met_big": ".png", "p_met_big": ".jpg", "i_web": ".png", "l_auto_big": ".png", "p_auto_big": ".jpg"};
-const src = k => IMG_BASE + k + EXT[k];
-const F = "font-family:Montserrat,Arial,Helvetica,sans-serif";
+const src = k => IMG_BASE + k + EXT[k] + '?v=3';
+const FONT = "font-family:'Segoe UI',Arial,sans-serif";
 const URL_ = {met:'https://www.csvmetallerie.fr', pts:'https://www.points.fr/centre/csv-auto-mennecy/', car:'https://csvauto.fr', ucar:'https://ucar.fr/agence-location-vehicule/ucar-mennecy/1437', auto:'https://csvauto.fr'};
 const ALT = {met:'CSV Métallerie', pts:'Point S et Point S Glass', car:'CSV Carrosserie', ucar:'UCAR CSV Location'};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtTel = s => { const d = s.replace(/[^\d+]/g,''); let n = d.startsWith('+33') ? '0'+d.slice(3) : d; if (/^0\d{9}$/.test(n)) return n.replace(/(\d{2})(?=\d)/g,'$1 '); return s.trim(); };
 const telHref = s => { let d = s.replace(/[^\d+]/g,''); if (/^0\d{9}$/.test(d)) d = '+33'+d.slice(1); return 'tel:'+d; };
 
-const cell = (k, pad) => `<td width="110" valign="top" style="padding-right:${pad}px"><a href="${URL_[k]}" target="_blank" style="text-decoration:none"><img src="${src('p_'+k)}" width="110" height="87" alt="${ALT[k]}" style="display:block;border:0"></a></td>`;
-const head = (img, iw, ih, alt, url, color, w) => `<table cellpadding="0" cellspacing="0" border="0" width="${w}"><tr><td height="30" valign="bottom" align="center"><a href="${url}" target="_blank" style="text-decoration:none"><img src="${src(img)}" width="${iw}" height="${ih}" alt="${alt}" style="display:block;border:0;margin:0 auto"></a></td></tr></table><div style="width:${w}px;height:2px;background:${color};font-size:0;line-height:0;margin:5px 0 8px 0">&nbsp;</div>`;
-const btn = url => `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr><td style="border:1px solid #BC172D;padding:4px 9px 4px 8px"><a href="${url}" target="_blank" style="${F};font-size:12px;line-height:14px;font-weight:700;color:#BC172D;text-decoration:none;white-space:nowrap"><img src="${src('i_web')}" width="13" height="13" alt="" style="vertical-align:-2px;border:0">&nbsp;&nbsp;Site web</a></td></tr></table>`;
-const addrBtn = (a, url) => `<table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;margin-top:8px"><tr><td valign="middle" style="${F};font-size:12px;line-height:16px;font-weight:500;color:#5F6B6E;white-space:nowrap">${a}</td><td valign="middle" align="right">${btn(url)}</td></tr></table>`;
-const addr = a => `<div style="${F};font-size:12px;line-height:16px;font-weight:500;color:#5F6B6E;padding-top:8px">${a}</div>`;
-const poleMet = last => `<td width="110" valign="top" style="padding-right:${last?0:20}px">${head('h_met',108,25,'CSV Métallerie',URL_.met,'#BC172D',110,'center')}<table cellpadding="0" cellspacing="0" border="0"><tr>${cell('met',0)}</tr></table>${addr('28 rue Lavoisier<br>91540 Mennecy')}<div style="height:8px;font-size:0;line-height:0">&nbsp;</div>${btn(URL_.met)}</td>`;
-const poleAuto = (solo) => `<td width="350" valign="top">${head('h_auto',116,26,'CSV Auto',URL_.auto,'#13100D',350,'center')}<a href="${URL_.auto}" target="_blank" style="text-decoration:none"><img src="${src('p_auto')}" width="350" height="87" alt="CSV Auto : Point S, CSV Carrosserie, UCAR CSV Location" style="display:block;border:0"></a>${solo ? addrBtn('18 boulevard Charles de Gaulle<br>91540 Mennecy', URL_.auto) : addr('18 boulevard Charles de Gaulle<br>91540 Mennecy') + '<div style="height:8px;font-size:0;line-height:0">&nbsp;</div>' + btn(URL_.auto)}</td>`;
+const TB = (inner, w) => `<table cellpadding="0" cellspacing="0" border="0"${w ? ` width="${w}"` : ''} style="border-collapse:collapse">${inner}</table>`;
+const sp = (h, w) => `<tr><td height="${h}"${w ? ` width="${w}"` : ''} style="font-size:1px;line-height:1px;mso-line-height-rule:exactly">&nbsp;</td></tr>`;
+const T = (s, size, color, weight) => `<span style="${FONT};font-size:${size}px;color:${color};font-weight:${weight};text-decoration:none">${s}</span>`;
+const A = (href, s, size, color, weight) => `<a href="${href}" target="_blank" style="color:${color};text-decoration:none">${T(s, size, color, weight)}</a>`;
+const IMG = (k, w, h, alt, href) => { const i = `<img src="${src(k)}" width="${w}" height="${h}" alt="${alt}" style="display:block;border:0;width:${w}px;height:${h}px">`; return href ? `<a href="${href}" target="_blank" style="text-decoration:none">${i}</a>` : i; };
+const btn = url => `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;border:1px solid #BC172D"><tr><td colspan="5" height="6" style="font-size:1px;line-height:1px">&nbsp;</td></tr><tr><td width="10" style="font-size:1px">&nbsp;</td><td valign="middle">${IMG('i_web', 13, 13, '', url)}</td><td width="7" style="font-size:1px">&nbsp;</td><td valign="middle" style="white-space:nowrap">${A(url, 'Site web', 12, '#BC172D', 'bold')}</td><td width="11" style="font-size:1px">&nbsp;</td></tr><tr><td colspan="5" height="6" style="font-size:1px;line-height:1px">&nbsp;</td></tr></table>`;
+const addr2 = a => `<td valign="top" style="${FONT};font-size:12px;line-height:16px;color:#5F6B6E">${T(a, 12, '#5F6B6E', 'normal')}</td>`;
+const line = (w, color) => `<tr><td width="${w}" height="2" bgcolor="${color}" style="font-size:1px;line-height:1px;background:${color}">&nbsp;</td></tr>`;
+const pole = (logoK, lw, lh, alt, url, color, w, photoK, ph, address) => TB(
+  `<tr><td width="${w}" height="30" align="center" valign="bottom">${IMG(logoK, lw, lh, alt, url)}</td></tr>` + sp(6) + line(w, color) + sp(8) +
+  `<tr><td>${IMG(photoK, w, ph, alt, url)}</td></tr>` + sp(8) + `<tr>${addr2(address)}</tr>` + sp(10) + `<tr><td>${btn(url)}</td></tr>`, w);
+const solo = (photoK, w, h, alt, url, address) => TB(
+  `<tr><td colspan="2">${IMG(photoK, w, h, alt, url)}</td></tr>` + `<tr><td colspan="2" height="10" style="font-size:1px;line-height:1px">&nbsp;</td></tr>` +
+  `<tr><td valign="middle" style="${FONT};font-size:12px;color:#5F6B6E;white-space:nowrap">${T(address, 12, '#5F6B6E', 'normal')}</td><td valign="middle" align="right">${btn(url)}</td></tr>`, w);
 
 function build(d){
-  const metOnly = d.v === 'met', autoOnly = d.v === 'auto';
-  const right = d.v === 'both' ? poleMet(false) + poleAuto(false)
-    : metOnly ? `<td width="350" valign="bottom"><a href="${URL_.met}" target="_blank" style="text-decoration:none"><img src="${src('p_met_big')}" width="350" height="142" alt="CSV Métallerie" style="display:block;border:0"></a>${addrBtn('28 rue Lavoisier, 91540 Mennecy', URL_.met)}</td>`
-    : `<td width="480" valign="bottom"><a href="${URL_.auto}" target="_blank" style="text-decoration:none"><img src="${src('p_auto_big')}" width="480" height="120" alt="CSV Auto : Point S, CSV Carrosserie, UCAR CSV Location" style="display:block;border:0"></a>${addrBtn('18 boulevard Charles de Gaulle, 91540 Mennecy', URL_.auto)}</td>`;
-  const rw = metOnly ? 350 : 480;
-  const topLogo = metOnly ? `<a href="${URL_.met}" target="_blank" style="text-decoration:none"><img src="${src('l_met_big')}" width="168" height="39" alt="CSV Métallerie" style="display:block;border:0;margin:0 0 14px 0"></a>`
-    : autoOnly ? `<a href="${URL_.auto}" target="_blank" style="text-decoration:none"><img src="${src('l_auto_big')}" width="168" height="38" alt="CSV Auto" style="display:block;border:0;margin:0 0 14px 0"></a>`
-    : `<img src="${src('l_group')}" width="168" height="40" alt="CSV Group" style="display:block;border:0;margin:0 0 14px 0">`;
-  const lines = [];
-  if (d.mobile.trim()) lines.push(`<a href="${telHref(d.mobile)}" style="color:#13100D;text-decoration:none;font-weight:700">${esc(fmtTel(d.mobile))}</a>`);
-  if (d.direct.trim()) lines.push(`<a href="${telHref(d.direct)}" style="color:#13100D;text-decoration:none">${esc(fmtTel(d.direct))}</a>`);
-  if (d.email.trim()) lines.push(`<a href="mailto:${esc(d.email.trim())}" style="color:#BC172D;text-decoration:none">${esc(d.email.trim())}</a>`);
+  const v = d.v;
+  let right, rw;
+  if (v === 'both') {
+    right = `<td valign="top">${TB(`<tr><td valign="top" width="160">${pole('h_met',108,25,'CSV Métallerie',URL_.met,'#BC172D',160,'p_met',89,'28 rue Lavoisier<br>91540 Mennecy')}</td><td width="14" style="font-size:1px">&nbsp;</td><td valign="top" width="310">${pole('h_auto',116,26,'CSV Auto',URL_.auto,'#13100D',310,'p_auto',89,'18 boulevard Charles de Gaulle<br>91540 Mennecy')}</td></tr>`)}</td>`;
+    rw = 484;
+  } else if (v === 'met') {
+    right = `<td valign="bottom">${solo('p_met_big',350,142,'CSV Métallerie',URL_.met,'28 rue Lavoisier, 91540 Mennecy')}</td>`; rw = 350;
+  } else {
+    right = `<td valign="bottom">${solo('p_auto_big',480,120,'CSV Auto : Point S, CSV Carrosserie, UCAR CSV Location',URL_.auto,'18 boulevard Charles de Gaulle, 91540 Mennecy')}</td>`; rw = 480;
+  }
+  const logo = v === 'met' ? IMG('l_met_big',168,39,'CSV Métallerie',URL_.met) : v === 'auto' ? IMG('l_auto_big',168,38,'CSV Auto',URL_.auto) : IMG('l_group',168,40,'CSV Group');
   const name = esc((d.prenom.trim()+' '+d.nom.trim()).trim() || 'Prénom Nom');
-  return `<table cellpadding="0" cellspacing="0" border="0" width="${200+20+rw}" style="border-collapse:collapse;${F};color:#13100D"><tr>`+
-  `<td width="200" valign="bottom" style="padding:0 18px 0 0;border-right:2px solid #BC172D;${F}">`+
-  topLogo+
-  `<div style="${F};font-size:16px;line-height:20px;font-weight:700;color:#13100D">${name}</div>`+
-  (d.titre.trim() ? `<div style="${F};font-size:12px;line-height:18px;font-weight:600;color:#BC172D;letter-spacing:1.5px;text-transform:uppercase;padding-bottom:12px">${esc(d.titre.trim())}</div>` : `<div style="height:12px;font-size:0;line-height:0">&nbsp;</div>`)+
-  `<div style="${F};font-size:13px;line-height:20px;font-weight:500;color:#13100D">${lines.join('<br>')}</div></td>`+
-  `<td width="20">&nbsp;</td><td width="${rw}" valign="bottom"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr>${right}</tr></table></td></tr></table>`;
+  let rows = `<tr><td>${logo}</td></tr>` + sp(14) + `<tr><td style="${FONT};font-size:16px;line-height:20px">${T(name,16,'#13100D','bold')}</td></tr>`;
+  if (d.titre.trim()) rows += `<tr><td style="${FONT};font-size:13px;line-height:18px">${T(esc(d.titre.trim()),13,'#BC172D','bold')}</td></tr>`;
+  rows += sp(10);
+  if (d.mobile.trim()) rows += `<tr><td style="${FONT};font-size:13px;line-height:20px">${A(telHref(d.mobile), esc(fmtTel(d.mobile)), 13, '#13100D', 'bold')}</td></tr>`;
+  if (d.direct.trim()) rows += `<tr><td style="${FONT};font-size:13px;line-height:20px">${A(telHref(d.direct), esc(fmtTel(d.direct)), 13, '#13100D', 'normal')}</td></tr>`;
+  if (d.email.trim()) rows += `<tr><td style="${FONT};font-size:13px;line-height:20px">${A('mailto:'+esc(d.email.trim()), esc(d.email.trim()), 13, '#BC172D', 'normal')}</td></tr>`;
+  return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;${FONT}"><tr>` +
+    `<td valign="bottom" width="182">${TB(rows, 182)}</td>` +
+    `<td width="18" style="font-size:1px">&nbsp;</td><td width="2" bgcolor="#BC172D" style="background:#BC172D;font-size:1px">&nbsp;</td><td width="20" style="font-size:1px">&nbsp;</td>` +
+    right + `</tr></table>`;
 }
 
 const f = document.getElementById('f'), out = document.getElementById('sig'), msg = document.getElementById('msg');
