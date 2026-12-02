@@ -134,10 +134,10 @@ function build(d){
   const v = d.v;
   let right, rw;
   if (v === 'both') {
-    right = `<td valign="top">${TB(`<tr><td valign="top" width="160">${pole('h_met',108,25,'CSV Métallerie',URL_.met,'#BC172D',160,'p_met',89,'28 rue Lavoisier<br>91540 Mennecy')}</td><td width="14" style="font-size:1px">&nbsp;</td><td valign="top" width="310">${pole('h_auto',116,26,'CSV Auto',URL_.auto,'#13100D',310,'p_auto',89,'18 boulevard Charles de Gaulle<br>91540 Mennecy')}</td></tr>`)}</td>`;
+    right = `<td valign="top">${TB(`<tr><td valign="top" width="183">${pole('h_met',108,25,'CSV Métallerie',URL_.met,'#BC172D',183,'p_met',89,'28 rue Lavoisier<br>91540 Mennecy')}</td><td width="14" style="font-size:1px">&nbsp;</td><td valign="top" width="287">${pole('h_auto',116,26,'CSV Auto',URL_.auto,'#13100D',287,'p_auto',89,'18 boulevard Charles de Gaulle<br>91540 Mennecy')}</td></tr>`)}</td>`;
     rw = 484;
   } else if (v === 'met') {
-    right = `<td valign="bottom">${solo('p_met_big',350,142,'CSV Métallerie',URL_.met,'28 rue Lavoisier, 91540 Mennecy')}</td>`; rw = 350;
+    right = `<td valign="bottom">${solo('p_met_big',330,174,'CSV Métallerie',URL_.met,'28 rue Lavoisier, 91540 Mennecy')}</td>`; rw = 330;
   } else {
     right = `<td valign="bottom">${solo('p_auto_big',480,120,'CSV Auto : Point S, CSV Carrosserie, UCAR CSV Location',URL_.auto,'18 boulevard Charles de Gaulle, 91540 Mennecy')}</td>`; rw = 480;
   }
