@@ -107,7 +107,7 @@ kbd{font:600 14px Montserrat,Arial,sans-serif;border:1px solid var(--line);paddi
 const IMG_BASE = 'https://csvauto.fr/signature/img/';
 const DATA = {};
 const EXT = {"l_group": ".png", "h_met": ".png", "h_auto": ".png", "p_met": ".jpg", "p_auto": ".jpg", "l_met_big": ".png", "p_met_big": ".jpg", "i_web": ".png", "l_auto_big": ".png", "p_auto_big": ".jpg"};
-const src = k => IMG_BASE + k + EXT[k] + '?v=4';
+const src = k => IMG_BASE + k + EXT[k] + '?v=11';
 const FONT = "font-family:'Segoe UI',Arial,sans-serif";
 const URL_ = {met:'https://www.csvmetallerie.fr', pts:'https://www.points.fr/centre/csv-auto-mennecy/', car:'https://csvauto.fr', ucar:'https://ucar.fr/agence-location-vehicule/ucar-mennecy/1437', auto:'https://csvauto.fr'};
 const ALT = {met:'CSV Métallerie', pts:'Point S et Point S Glass', car:'CSV Carrosserie', ucar:'UCAR CSV Location'};
@@ -120,7 +120,7 @@ const sp = (h, w) => `<tr><td height="${h}"${w ? ` width="${w}"` : ''} style="fo
 const T = (s, size, color, weight) => `<span style="${FONT};font-size:${size}px;color:${color};font-weight:${weight};text-decoration:none">${s}</span>`;
 const A = (href, s, size, color, weight) => `<a href="${href}" target="_blank" style="color:${color};text-decoration:none">${T(s, size, color, weight)}</a>`;
 const IMG = (k, w, h, alt, href) => { const i = `<img src="${src(k)}" width="${w}" height="${h}" alt="${alt}" style="display:block;border:0;width:${w}px;height:${h}px">`; return href ? `<a href="${href}" target="_blank" style="text-decoration:none">${i}</a>` : i; };
-const btn = url => `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;border:1px solid #BC172D"><tr><td colspan="5" height="6" style="font-size:1px;line-height:1px">&nbsp;</td></tr><tr><td width="10" style="font-size:1px">&nbsp;</td><td valign="middle">${IMG('i_web', 13, 13, '', url)}</td><td width="7" style="font-size:1px">&nbsp;</td><td valign="middle" style="white-space:nowrap">${A(url, 'Site web', 12, '#BC172D', 'bold')}</td><td width="11" style="font-size:1px">&nbsp;</td></tr><tr><td colspan="5" height="6" style="font-size:1px;line-height:1px">&nbsp;</td></tr></table>`;
+const btn = url => `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;border:1px solid #BC172D"><tr><td colspan="5" height="3" style="font-size:1px;line-height:1px">&nbsp;</td></tr><tr><td width="7" style="font-size:1px">&nbsp;</td><td valign="middle">${IMG('i_web', 10, 10, '', url)}</td><td width="5" style="font-size:1px">&nbsp;</td><td valign="middle" style="white-space:nowrap">${A(url, 'Site web', 11, '#BC172D', 'bold')}</td><td width="8" style="font-size:1px">&nbsp;</td></tr><tr><td colspan="5" height="3" style="font-size:1px;line-height:1px">&nbsp;</td></tr></table>`;
 const addr2 = a => `<td valign="top" style="${FONT};font-size:12px;line-height:16px;color:#5F6B6E">${T(a, 12, '#5F6B6E', 'normal')}</td>`;
 const line = (w, color) => `<tr><td width="${w}" height="2" bgcolor="${color}" style="font-size:1px;line-height:1px;background:${color}">&nbsp;</td></tr>`;
 const pole = (logoK, lw, lh, alt, url, color, w, photoK, ph, address) => TB(
