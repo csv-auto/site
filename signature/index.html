@@ -107,7 +107,7 @@ kbd{font:600 14px Montserrat,Arial,sans-serif;border:1px solid var(--line);paddi
 const IMG_BASE = 'https://csvauto.fr/signature/img/';
 const DATA = {};
 const EXT = {"l_group_big":".png","h_met":".png","h_auto":".png","l_met_big":".png","l_auto_big":".png","i_web":".png","b_met":".jpg","b_auto":".jpg","s_met":".jpg","s_auto":".jpg"};
-const src = k => IMG_BASE + k + EXT[k] + '?v=19';
+const src = k => IMG_BASE + k + EXT[k] + '?v=20';
 const FONT = "font-family:'Segoe UI',Arial,sans-serif";
 const URL_ = {met:'https://www.csvmetallerie.fr', pts:'https://www.points.fr/centre/csv-auto-mennecy/', car:'https://csvauto.fr', ucar:'https://ucar.fr/agence-location-vehicule/ucar-mennecy/1437', auto:'https://csvauto.fr'};
 const ALT = {met:'CSV Métallerie', pts:'Point S et Point S Glass', car:'CSV Carrosserie', ucar:'UCAR CSV Location'};
@@ -117,6 +117,7 @@ const telHref = s => { let d = s.replace(/[^\d+]/g,''); if (/^0\d{9}$/.test(d)) 
 
 const TB = (inner, w) => `<table cellpadding="0" cellspacing="0" border="0"${w ? ` width="${w}"` : ''} style="border-collapse:collapse">${inner}</table>`;
 const sp = (h, w) => `<tr><td height="${h}"${w ? ` width="${w}"` : ''} style="font-size:1px;line-height:1px;mso-line-height-rule:exactly">&nbsp;</td></tr>`;
+const NB = s => s.replace(/(\d)(?=\d)/g,'$1&#8203;').replace(/@/g,'&#8203;@&#8203;').replace(/\.(?=[a-z])/g,'&#8203;.&#8203;');
 const T = (s, size, color, weight) => `<span style="${FONT};font-size:${size}px;color:${color};font-weight:${weight};text-decoration:none">${s}</span>`;
 const A = (href, s, size, color, weight) => `<a href="${href}" target="_blank" style="color:${color} !important;text-decoration:none !important;text-underline:none;border:0"><font color="${color}">${T(s, size, color, weight).replace('text-decoration:none','text-decoration:none !important;text-underline:none')}</font></a>`;
 const IMG = (k, w, h, alt, href) => { const i = `<img src="${src(k)}" width="${w}" height="${h}" alt="${alt}" style="display:block;border:0;width:${w}px;height:${h}px">`; return href ? `<a href="${href}" target="_blank" style="text-decoration:none">${i}</a>` : i; };
@@ -130,10 +131,10 @@ function contact(d, site) {
   let s = AP(T(name, 16, '#13100D', 'bold'));
   if (d.titre.trim()) s += '&nbsp;&nbsp;' + AP(T(esc(d.titre.trim()), 13, '#BC172D', 'bold'));
   const tels = [];
-  if (d.mobile.trim()) tels.push(T(esc(fmtTel(d.mobile)), 13, '#13100D', 'bold'));
-  if (d.direct.trim()) tels.push(T(esc(fmtTel(d.direct)), 13, '#13100D', 'normal'));
+  if (d.mobile.trim()) tels.push(T(NB(esc(fmtTel(d.mobile))), 13, '#13100D', 'bold'));
+  if (d.direct.trim()) tels.push(T(NB(esc(fmtTel(d.direct))), 13, '#13100D', 'normal'));
   if (tels.length) s += '<br>' + tels.join(T('&nbsp;&nbsp;·&nbsp;&nbsp;', 13, '#13100D', 'normal'));
-  if (d.email.trim()) s += '<br>' + T(esc(d.email.trim()), 13, '#BC172D', 'normal');
+  if (d.email.trim()) s += '<br>' + T(NB(esc(d.email.trim())), 13, '#BC172D', 'normal');
   if (site) s += '<br>' + WEB(site[0], site[1], 13);
   return `<td valign="middle" style="${FONT};font-size:13px;line-height:19px;color:#13100D">${s}</td>`;
 }
@@ -142,7 +143,7 @@ function build(d){
   const v = d.v;
   if (v === 'both') {
     const head = TB(`<tr><td width="230" valign="middle">${IMG('l_group_big',220,52,'CSV Group')}</td><td width="4" style="font-size:1px">&nbsp;</td><td width="2" bgcolor="#BC172D" style="background:#BC172D;font-size:1px">&nbsp;</td><td width="4" style="font-size:1px">&nbsp;</td>${contact(d)}</tr>`, 600);
-    const col = (lk, lw, lh, alt, url, addr, label, w) => `<td width="${w}" valign="top">${TB(SP(10) + `<tr><td height="47" valign="top" style="padding-top:${lk==='h_met'?12:0}px">${IMG(lk,lw,lh,alt,url)}</td></tr>` + SP(6) + `<tr><td style="${FONT};font-size:11px;line-height:15px;color:#5F6B6E">${T(addr,11,'#5F6B6E','normal')}<br>${WEB(url,label)}</td></tr>`)}</td>`;
+    const col = (lk, lw, lh, alt, url, addr, label, w) => `<td width="${w}" valign="top">${TB(SP(10) + `<tr><td height="47" valign="top" style="padding-top:${lk==='h_met'?12:0}px">${IMG(lk,lw,lh,alt,url)}</td></tr>` + SP(6) + `<tr><td style="${FONT};font-size:11px;line-height:15px;color:#5F6B6E">${T(NB(addr),11,'#5F6B6E','normal')}<br>${WEB(url,label)}</td></tr>`)}</td>`;
     const photos = TB(`<tr><td width="230">${IMG('b_met',230,112,'CSV Métallerie',URL_.met)}</td><td width="10" style="font-size:1px">&nbsp;</td><td width="360">${IMG('b_auto',360,112,'CSV Auto : Point S, CSV Carrosserie, UCAR CSV Location',URL_.auto)}</td></tr>` +
       `<tr>${RULE(230,'#BC172D')}<td width="10" style="font-size:1px">&nbsp;</td>${RULE(360,'#13100D')}</tr>` +
       `<tr>${col('h_met',152,35,'CSV Métallerie',URL_.met,'28 rue Lavoisier, 91540 Mennecy','csvmetallerie.fr',230)}<td width="10">&nbsp;</td>${col('h_auto',118,27,'CSV Auto',URL_.auto,'18 boulevard Charles de Gaulle, 91540 Mennecy','csvauto.fr',360)}</tr>`, 600);
@@ -157,8 +158,8 @@ function build(d){
   const other = met ? ['h_auto',98,22,'CSV Auto',URL_.auto,'Mécanique, vitrage, carrosserie, location','csvauto.fr'] : ['h_met',116,27,'CSV Métallerie',URL_.met,'Métallerie sur mesure, Mennecy','csvmetallerie.fr'];
   const cross = SP(14) + `<tr><td height="1" bgcolor="#E3E6E7" style="font-size:1px;line-height:1px;background:#E3E6E7">&nbsp;</td></tr>` + SP(10) +
     `<tr><td style="${FONT};font-size:11px;line-height:15px">${T('Découvrez les autres métiers de CSV Group :',11,'#5F6B6E','normal')}</td></tr>` + SP(6) +
-    `<tr><td>${TB(`<tr><td valign="middle">${IMG(other[0],other[1],other[2],other[3],other[4])}</td><td width="12" style="font-size:1px">&nbsp;</td><td valign="middle" style="${FONT};font-size:11px;line-height:15px;white-space:nowrap">${T(other[5],11,'#5F6B6E','normal')}${T('&nbsp;&nbsp;·&nbsp;&nbsp;',11,'#5F6B6E','normal')}${WEB(other[4],other[6])}</td></tr>`)}</td></tr>`;
-  return TB(`<tr><td>${head}</td></tr>` + SP(14) + `<tr><td>${img}</td></tr><tr>${RULE(600, met ? '#BC172D' : '#13100D')}</tr>` + SP(6) + `<tr><td style="${FONT};font-size:11px;line-height:15px">${T(addr,11,'#5F6B6E','normal')}</td></tr>` + cross, 600);
+    `<tr><td>${TB(`<tr><td valign="middle">${IMG(other[0],other[1],other[2],other[3],other[4])}</td><td width="12" style="font-size:1px">&nbsp;</td><td valign="middle" style="${FONT};font-size:11px;line-height:15px;white-space:nowrap">${T(NB(other[5]),11,'#5F6B6E','normal')}${T('&nbsp;&nbsp;·&nbsp;&nbsp;',11,'#5F6B6E','normal')}${WEB(other[4],other[6])}</td></tr>`)}</td></tr>`;
+  return TB(`<tr><td>${head}</td></tr>` + SP(14) + `<tr><td>${img}</td></tr><tr>${RULE(600, met ? '#BC172D' : '#13100D')}</tr>` + SP(6) + `<tr><td style="${FONT};font-size:11px;line-height:15px">${T(NB(addr),11,'#5F6B6E','normal')}</td></tr>` + cross, 600);
 }
 
 
