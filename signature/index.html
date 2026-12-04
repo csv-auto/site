@@ -107,7 +107,7 @@ kbd{font:600 14px Montserrat,Arial,sans-serif;border:1px solid var(--line);paddi
 const IMG_BASE = 'https://csvauto.fr/signature/img/';
 const DATA = {};
 const EXT = {"l_group_big":".png","h_met":".png","h_auto":".png","l_met_big":".png","l_auto_big":".png","i_web":".png","b_met":".jpg","b_auto":".jpg","s_met":".jpg","s_auto":".jpg"};
-const src = k => IMG_BASE + k + EXT[k] + '?v=18';
+const src = k => IMG_BASE + k + EXT[k] + '?v=19';
 const FONT = "font-family:'Segoe UI',Arial,sans-serif";
 const URL_ = {met:'https://www.csvmetallerie.fr', pts:'https://www.points.fr/centre/csv-auto-mennecy/', car:'https://csvauto.fr', ucar:'https://ucar.fr/agence-location-vehicule/ucar-mennecy/1437', auto:'https://csvauto.fr'};
 const ALT = {met:'CSV Métallerie', pts:'Point S et Point S Glass', car:'CSV Carrosserie', ucar:'UCAR CSV Location'};
@@ -130,10 +130,10 @@ function contact(d, site) {
   let s = AP(T(name, 16, '#13100D', 'bold'));
   if (d.titre.trim()) s += '&nbsp;&nbsp;' + AP(T(esc(d.titre.trim()), 13, '#BC172D', 'bold'));
   const tels = [];
-  if (d.mobile.trim()) tels.push(A(telHref(d.mobile), esc(fmtTel(d.mobile)), 13, '#13100D', 'bold'));
-  if (d.direct.trim()) tels.push(A(telHref(d.direct), esc(fmtTel(d.direct)), 13, '#13100D', 'normal'));
+  if (d.mobile.trim()) tels.push(T(esc(fmtTel(d.mobile)), 13, '#13100D', 'bold'));
+  if (d.direct.trim()) tels.push(T(esc(fmtTel(d.direct)), 13, '#13100D', 'normal'));
   if (tels.length) s += '<br>' + tels.join(T('&nbsp;&nbsp;·&nbsp;&nbsp;', 13, '#13100D', 'normal'));
-  if (d.email.trim()) s += '<br>' + A('mailto:'+esc(d.email.trim()), esc(d.email.trim()), 13, '#BC172D', 'normal');
+  if (d.email.trim()) s += '<br>' + T(esc(d.email.trim()), 13, '#BC172D', 'normal');
   if (site) s += '<br>' + WEB(site[0], site[1], 13);
   return `<td valign="middle" style="${FONT};font-size:13px;line-height:19px;color:#13100D">${s}</td>`;
 }
